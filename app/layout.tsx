@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
-import {
-  Plus_Jakarta_Sans,
-  Pixelify_Sans,
-  Silkscreen,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
-import CustomCursor from "@/components/layout/CustomCursor";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
@@ -15,20 +9,6 @@ import ScrollProgress from "@/components/layout/ScrollProgress";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const pixelify = Pixelify_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-pixel",
-  display: "swap",
-});
-
-const silkscreen = Silkscreen({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-silkscreen",
   display: "swap",
 });
 
@@ -42,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Syahrul Ramadhana — Developer and IT Enthusiast",
   description:
-    "Personal portfolio of Syahrul Ramadhana — Developer and IT Enthusiast focused on business systems, digital products, and interactive web experiences.",
+    "Personal portfolio of Syahrul Ramadhana — Developer and IT Enthusiast experienced in building business systems (Kawan Apex, SatuPintu) and modern web applications.",
   keywords: [
     "Syahrul Ramadhana",
     "Developer and IT Enthusiast",
@@ -51,6 +31,7 @@ export const metadata: Metadata = {
     "PT Apex Mitra Prima",
     "Maganghub",
     "Kawan Apex",
+    "kawanapex.site",
     "SatuPintu Kawan Apex",
     "Next.js",
     "TypeScript",
@@ -72,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Syahrul Ramadhana — Developer and IT Enthusiast",
     description:
-      "Developer and IT Enthusiast — building business systems and interactive web experiences.",
+      "Developer and IT Enthusiast — building business systems and modern web experiences.",
   },
 };
 
@@ -84,12 +65,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${plusJakarta.variable} ${pixelify.variable} ${silkscreen.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="film-grain crt-overlay min-h-screen bg-[#0D0D10] text-[#F5F1E8] font-sans antialiased selection:bg-[#D89A5B]/30 selection:text-[#F5F1E8]">
+      <body className="min-h-screen bg-[#0B0C10] text-[#F4F4F5] font-sans antialiased selection:bg-[#D89A5B]/30 selection:text-[#F4F4F5]">
         <ScrollProgress />
         <SmoothScroll>
-          <CustomCursor />
           <Navbar />
           <main className="relative flex flex-col min-h-screen">{children}</main>
           <Footer />

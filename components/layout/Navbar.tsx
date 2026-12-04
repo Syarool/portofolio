@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
@@ -20,11 +19,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const offset = window.scrollY;
-      setScrolled(offset > 40);
+      setScrolled(window.scrollY > 32);
 
       const sections = NAV_LINKS.map((link) => link.href.substring(1));
-      const scrollPos = window.scrollY + 220;
+      const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -46,27 +44,25 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
           scrolled
-            ? "bg-[#0D0D10]/92 backdrop-blur-md py-3.5 border-b-2 border-[#D89A5B]/30 shadow-[0_4px_0_0_#000]"
+            ? "bg-[#0B0C10]/90 backdrop-blur-md py-3.5 border-b border-white/[0.08]"
             : "bg-transparent py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12">
-          {/* Logo Mark */}
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 sm:px-8">
+          {/* Clean Brand Name */}
           <a
             href="#home"
-            className="group flex items-center gap-2 transition-transform hover:-translate-y-0.5"
+            className="text-base sm:text-lg font-semibold tracking-tight text-white hover:text-[#D89A5B] transition-colors"
           >
-            <span className="font-pixel text-xl sm:text-2xl font-bold tracking-tight text-[#F5F1E8]">
-              [<span className="text-[#D89A5B]">SYAHRUL</span>.DEV]
-            </span>
+            Syahrul<span className="text-[#D89A5B]">.</span>
           </a>
 
-          {/* Centered Links */}
+          {/* Centered Minimal Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1 bg-[#141419]/85 border border-[#F5F1E8]/15 px-3 py-1.5 shadow-[2px_2px_0_0_#000]"
+            className="hidden md:flex items-center gap-1"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.substring(1);
@@ -74,10 +70,10 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`font-pixel-accent text-[11px] uppercase tracking-wider px-3 py-1.5 transition-all ${
+                  className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
                     isActive
-                      ? "bg-[#D89A5B] text-[#0D0D10] font-bold shadow-[2px_2px_0_0_#000]"
-                      : "text-[#B8B3AA] hover:text-[#F5F1E8] hover:bg-[#F5F1E8]/5"
+                      ? "bg-white/[0.08] text-white font-medium"
+                      : "text-zinc-400 hover:text-white hover:bg-white/[0.04]"
                   }`}
                 >
                   {link.name}
@@ -86,10 +82,15 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right CTA */}
-          <div className="hidden lg:flex items-center gap-4">
-            <a href="#contact" className="pixel-btn-outline !py-2 !px-4 !text-xs !gap-1.5">
-              <span>CONNECT</span>
+          {/* Right Quick Actions */}
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="https://kawanapex.site"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-[#D89A5B]/60 hover:text-[#D89A5B] transition-colors"
+            >
+              <span>kawanapex.site</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -98,7 +99,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex lg:hidden h-9 w-9 items-center justify-center border-2 border-[#F5F1E8]/30 bg-[#141419] text-[#F5F1E8] shadow-[2px_2px_0_0_#000] cursor-pointer"
+            className="flex md:hidden h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#121318] text-white cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -107,53 +108,48 @@ export default function Navbar() {
       </header>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0D0D10]/98 px-8 pt-24 pb-12 backdrop-blur-2xl lg:hidden border-b-4 border-[#D89A5B]"
-          >
-            <div className="space-y-5">
-              <span className="font-pixel-accent text-xs uppercase tracking-widest text-[#D89A5B]">
-                {"// NAVIGATION"}
-              </span>
-              <div className="flex flex-col space-y-2.5">
-                {NAV_LINKS.map((link, idx) => (
-                  <motion.a
-                    key={link.name}
-                    href={link.href}
-                    initial={{ opacity: 0, x: -15 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.04 * idx }}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="font-pixel text-2xl font-bold text-[#F5F1E8] hover:text-[#D89A5B] flex items-center justify-between py-2 border-b border-[#F5F1E8]/10"
-                  >
-                    <span>{link.name}</span>
-                    <span className="text-xs text-[#D89A5B]">0{idx + 1} →</span>
-                  </motion.a>
-                ))}
-              </div>
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0B0C10]/98 px-6 pt-24 pb-10 backdrop-blur-xl md:hidden">
+          <div className="space-y-4">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
+              Navigation
+            </span>
+            <div className="flex flex-col space-y-2">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-xl font-medium text-zinc-200 hover:text-[#D89A5B] py-2.5 border-b border-white/[0.06]"
+                >
+                  {link.name}
+                </a>
+              ))}
             </div>
+          </div>
 
-            <div className="pt-6 border-t border-[#F5F1E8]/10 space-y-3">
-              <div className="text-xs text-[#B8B3AA] font-mono">
-                Syahrul Ramadhana — Business System &amp; Web Developer
-              </div>
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="pixel-btn w-full justify-center !py-3"
-              >
-                <span>LET&apos;S CONNECT</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <div className="pt-6 border-t border-white/[0.08] space-y-3">
+            <a
+              href="https://kawanapex.site"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-medium text-white"
+            >
+              <span>Visit kawanapex.site</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#D89A5B] px-4 py-3 text-sm font-semibold text-[#0B0C10]"
+            >
+              <span>Contact Me</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      )}
     </>
   );
 }

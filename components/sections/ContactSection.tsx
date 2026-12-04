@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import confetti from "canvas-confetti";
-import { Mail, Copy, Check, Send, ArrowUpRight, MessageSquareCode } from "lucide-react";
+import { Mail, Copy, Check, Send, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/components/ui/BrandIcons";
 import RevealOnScroll from "../animations/RevealOnScroll";
 
@@ -22,12 +21,6 @@ export default function ContactSection() {
     try {
       await navigator.clipboard.writeText(emailAddress);
       setCopied(true);
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.8 },
-        colors: ["#D89A5B", "#7CE0D3", "#F5F1E8"],
-      });
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(true);
@@ -54,59 +47,35 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-32 bg-[#0D0D10] text-[#F5F1E8] overflow-hidden border-t-2 border-[#D89A5B]/20"
+      className="py-20 sm:py-24 bg-[#0B0C10] text-[#F4F4F5]"
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-96 w-[700px] rounded-full bg-[#D89A5B]/7 blur-[160px]" />
-
-      {/* Decorative Pixel Watermark */}
-      <div
-        className="pointer-events-none absolute -right-4 top-8 select-none font-pixel text-8xl sm:text-9xl font-bold text-white/[0.03]"
-        aria-hidden="true"
-      >
-        06 // COMM
-      </div>
-
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-3">
-          <RevealOnScroll direction="up">
-            <span className="pixel-badge">
-              <MessageSquareCode className="h-3 w-3" />
-              06 // CONTACT
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <RevealOnScroll direction="up">
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
+              06 · Contact
             </span>
-          </RevealOnScroll>
-
-          <RevealOnScroll direction="up" delay={0.1}>
-            <h2 className="font-pixel text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F1E8]">
-              LET&apos;S BUILD TOGETHER<span className="text-[#D89A5B]">.</span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Get in Touch
             </h2>
-          </RevealOnScroll>
-
-          <RevealOnScroll direction="up" delay={0.2}>
-            <p className="text-base sm:text-lg text-[#B8B3AA] font-light leading-relaxed">
-              Open to business system development opportunities, full-stack web projects,
-              and collaborative product design.
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Open to business system development opportunities, full-stack web
+              roles, and collaborative software projects.
             </p>
-          </RevealOnScroll>
-        </div>
+          </div>
+        </RevealOnScroll>
 
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Channels */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Email Card */}
-            <div className="pixel-box p-5 sm:p-6 space-y-3.5 bg-[#141419]">
-              <span className="font-pixel text-xs uppercase tracking-widest text-[#D89A5B] font-bold block">
-                [ DIRECT EMAIL ]
+          <div className="lg:col-span-5 space-y-5">
+            <div className="surface-card p-6 space-y-3">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#D89A5B] block">
+                Direct Email
               </span>
-              <p className="text-xs text-[#B8B3AA] leading-relaxed">
-                Send an email directly or copy the address below:
-              </p>
-
-              <div className="flex items-center justify-between gap-2 border border-[#F5F1E8]/12 bg-[#0D0D10] p-3 shadow-[2px_2px_0_0_#000]">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0B0C10] p-3">
                 <a
                   href={`mailto:${emailAddress}`}
-                  className="flex items-center gap-2 truncate text-xs sm:text-sm text-[#F5F1E8] hover:text-[#D89A5B] transition-colors font-mono"
+                  className="flex items-center gap-2.5 truncate text-sm text-zinc-200 hover:text-[#D89A5B] transition-colors font-mono"
                 >
                   <Mail className="h-4 w-4 text-[#D89A5B] shrink-0" />
                   <span className="truncate">{emailAddress}</span>
@@ -114,7 +83,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#F5F1E8]/20 bg-[#141419] text-[#B8B3AA] hover:border-[#D89A5B] hover:text-[#F5F1E8] transition-all shadow-[1px_1px_0_0_#000] cursor-pointer"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#121318] text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   aria-label="Copy email address"
                   title="Copy email address"
                 >
@@ -125,70 +94,77 @@ export default function ContactSection() {
                   )}
                 </button>
               </div>
-
               {copied && (
                 <div className="text-xs text-[#7CE0D3] font-mono">
-                  ✓ Email address copied to clipboard.
+                  Email copied to clipboard.
                 </div>
               )}
             </div>
 
-            {/* GitHub, LinkedIn & Social Media */}
-            <div className="pixel-box p-5 sm:p-6 space-y-3.5 bg-[#141419]">
-              <span className="font-pixel text-xs uppercase tracking-widest text-[#B8B3AA] font-bold block">
-                [ GITHUB, LINKEDIN &amp; SOCIAL MEDIA ]
+            <div className="surface-card p-6 space-y-3">
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block">
+                Links &amp; Profiles
               </span>
 
-              <div className="space-y-2.5 font-mono text-xs">
+              <div className="space-y-2.5 text-sm">
                 <a
                   href="https://github.com/Syarool"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between border border-[#F5F1E8]/12 bg-[#0D0D10] p-3 text-[#F5F1E8] hover:border-[#D89A5B] hover:bg-[#191920] transition-all shadow-[2px_2px_0_0_#000]"
+                  className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0B0C10] p-3 text-zinc-200 hover:border-[#D89A5B]/50 hover:text-white transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
                     <GithubIcon className="h-4 w-4 text-[#D89A5B]" />
-                    <span>GitHub · github.com/Syarool</span>
+                    <span className="font-mono text-xs">github.com/Syarool</span>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#D89A5B]" />
+                  <ArrowUpRight className="h-4 w-4 text-zinc-400" />
                 </a>
 
-                <div className="flex items-center justify-between border border-[#F5F1E8]/10 bg-[#0D0D10] p-3 text-[#F5F1E8]/90">
+                <a
+                  href="https://kawanapex.site"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0B0C10] p-3 text-zinc-200 hover:border-[#7CE0D3]/50 hover:text-white transition-colors"
+                >
                   <div className="flex items-center gap-2.5">
-                    <LinkedinIcon className="h-4 w-4 text-[#7CE0D3]" />
-                    <div>
-                      <span className="block">LinkedIn · Syahrul Ramadhana</span>
-                      <span className="text-[10px] text-[#B8B3AA]">
-                        Direct link available upon email request
-                      </span>
-                    </div>
+                    <span className="h-2 w-2 rounded-full bg-[#7CE0D3] ml-1" />
+                    <span className="font-mono text-xs">
+                      kawanapex.site (Live Hiring System)
+                    </span>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-zinc-400" />
+                </a>
+
+                <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-[#0B0C10] p-3 text-zinc-400">
+                  <LinkedinIcon className="h-4 w-4 text-[#7CE0D3] shrink-0" />
+                  <div className="text-xs">
+                    <span className="text-zinc-200 block">
+                      LinkedIn · Syahrul Ramadhana
+                    </span>
+                    <span className="text-zinc-500">Available upon email request</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border border-[#F5F1E8]/10 bg-[#0D0D10] p-3 text-[#F5F1E8]/90">
-                  <div className="flex items-center gap-2.5">
-                    <InstagramIcon className="h-4 w-4 text-[#D89A5B]" />
-                    <div>
-                      <span className="block">Social Media · Instagram</span>
-                      <span className="text-[10px] text-[#B8B3AA]">
-                        Direct handle available upon email request
-                      </span>
-                    </div>
+                <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-[#0B0C10] p-3 text-zinc-400">
+                  <InstagramIcon className="h-4 w-4 text-[#D89A5B] shrink-0" />
+                  <div className="text-xs">
+                    <span className="text-zinc-200 block">Instagram</span>
+                    <span className="text-zinc-500">Available upon email request</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Mailto-backed Inquiry Composer */}
+          {/* Right Column: Clean Email Composer */}
           <div className="lg:col-span-7">
-            <div className="pixel-box p-6 sm:p-8 bg-[#141419]">
-              <div className="mb-5 pb-3 border-b border-[#F5F1E8]/10 flex items-center justify-between">
-                <span className="font-pixel text-sm font-bold text-[#F5F1E8]">
-                  COMPOSE MESSAGE
+            <div className="surface-card p-6 sm:p-8">
+              <div className="mb-5 pb-3 border-b border-white/[0.06] flex items-center justify-between">
+                <span className="text-sm font-semibold text-white">
+                  Send a Message
                 </span>
-                <span className="font-mono text-[10px] text-[#7CE0D3]">
-                  OPENS EMAIL CLIENT
+                <span className="font-mono text-[11px] text-zinc-500">
+                  Opens email app
                 </span>
               </div>
 
@@ -197,9 +173,9 @@ export default function ContactSection() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="text-[11px] font-pixel text-[#D89A5B] uppercase block"
+                      className="text-xs font-medium text-zinc-300 block"
                     >
-                      Your Name *
+                      Name *
                     </label>
                     <input
                       id="contact-name"
@@ -208,16 +184,16 @@ export default function ContactSection() {
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="Your name"
-                      className="w-full border-2 border-[#F5F1E8]/15 bg-[#0D0D10] px-3.5 py-3 text-xs font-mono text-[#F5F1E8] placeholder-[#B8B3AA]/40 focus:border-[#D89A5B] focus:outline-none shadow-[2px_2px_0_0_#000]"
+                      className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="text-[11px] font-pixel text-[#D89A5B] uppercase block"
+                      className="text-xs font-medium text-zinc-300 block"
                     >
-                      Your Email *
+                      Email *
                     </label>
                     <input
                       id="contact-email"
@@ -226,7 +202,7 @@ export default function ContactSection() {
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full border-2 border-[#F5F1E8]/15 bg-[#0D0D10] px-3.5 py-3 text-xs font-mono text-[#F5F1E8] placeholder-[#B8B3AA]/40 focus:border-[#D89A5B] focus:outline-none shadow-[2px_2px_0_0_#000]"
+                      className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -234,7 +210,7 @@ export default function ContactSection() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-subject"
-                    className="text-[11px] font-pixel text-[#D89A5B] uppercase block"
+                    className="text-xs font-medium text-zinc-300 block"
                   >
                     Subject
                   </label>
@@ -243,44 +219,44 @@ export default function ContactSection() {
                     type="text"
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                    placeholder="Business System / Web Development Inquiry"
-                    className="w-full border-2 border-[#F5F1E8]/15 bg-[#0D0D10] px-3.5 py-3 text-xs font-mono text-[#F5F1E8] placeholder-[#B8B3AA]/40 focus:border-[#D89A5B] focus:outline-none shadow-[2px_2px_0_0_#000]"
+                    placeholder="Interview / Collaboration Inquiry"
+                    className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="text-[11px] font-pixel text-[#D89A5B] uppercase block"
+                    className="text-xs font-medium text-zinc-300 block"
                   >
                     Message *
                   </label>
                   <textarea
                     id="contact-message"
                     required
-                    rows={5}
+                    rows={4}
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Share your goals, system needs, or collaboration idea..."
-                    className="w-full border-2 border-[#F5F1E8]/15 bg-[#0D0D10] px-3.5 py-3 text-xs font-mono text-[#F5F1E8] placeholder-[#B8B3AA]/40 focus:border-[#D89A5B] focus:outline-none shadow-[2px_2px_0_0_#000] leading-relaxed"
+                    placeholder="Write your message..."
+                    className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none leading-relaxed"
                   />
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <button
                     type="submit"
-                    className="pixel-btn w-full sm:w-auto justify-center"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D89A5B] px-5 py-2.5 text-sm font-semibold text-[#0B0C10] hover:bg-[#E5AA6D] transition-colors w-full sm:w-auto cursor-pointer"
                   >
-                    <span>OPEN IN EMAIL APP</span>
+                    <span>Send Message</span>
                     <Send className="h-4 w-4" />
                   </button>
 
                   {mailtoHref && (
                     <a
                       href={mailtoHref}
-                      className="text-xs font-mono text-[#7CE0D3] underline hover:text-[#F5F1E8]"
+                      className="text-xs font-mono text-[#7CE0D3] underline hover:text-white"
                     >
-                      Click here if email client did not open automatically
+                      Click here if email app did not open
                     </a>
                   )}
                 </div>

@@ -47,82 +47,84 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#0D0D10]/90 backdrop-blur-md"
+          className="fixed inset-0 bg-[#0B0C10]/85 backdrop-blur-md"
         />
 
-        {/* Modal Window */}
+        {/* Modal Container */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 15 }}
+          initial={{ opacity: 0, scale: 0.97, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 15 }}
-          transition={{ type: "spring", damping: 28, stiffness: 320 }}
-          className="pixel-box relative max-h-[90vh] w-full max-w-4xl overflow-y-auto bg-[#141419] p-6 sm:p-8 md:p-10 text-[#F5F1E8]"
+          exit={{ opacity: 0, scale: 0.97, y: 12 }}
+          transition={{ duration: 0.2 }}
+          className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/10 bg-[#121318] p-6 sm:p-8 text-[#F4F4F5] shadow-2xl"
         >
           {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-5 right-5 z-20 flex h-9 w-9 items-center justify-center border-2 border-[#F5F1E8]/20 bg-[#0D0D10] text-[#B8B3AA] transition-all hover:border-[#D89A5B] hover:text-[#F5F1E8] shadow-[2px_2px_0_0_#000] cursor-pointer"
+            className="absolute top-5 right-5 z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0B0C10] text-zinc-400 hover:text-white hover:border-white/25 transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
           </button>
 
           {/* Header */}
-          <div className="space-y-3 pr-12">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="pixel-badge">{project.category}</span>
+          <div className="space-y-2.5 pr-12">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="rounded-full bg-[#D89A5B]/15 text-[#D89A5B] px-2.5 py-0.5 font-medium">
+                {project.category}
+              </span>
               <span
-                className="font-mono text-[10px] px-2 py-0.5 border font-bold uppercase"
+                className="rounded-full px-2.5 py-0.5 font-mono text-[11px]"
                 style={{
-                  borderColor: `${project.accentColor}66`,
                   color: project.accentColor,
-                  backgroundColor: `${project.accentColor}14`,
+                  backgroundColor: `${project.accentColor}15`,
                 }}
               >
-                Status: {project.status}
+                {project.status}
               </span>
-              <span className="text-xs font-mono text-[#B8B3AA]">
-                {project.period} {"//"} {project.companyOrContext}
+              <span className="font-mono text-zinc-400">
+                {project.period} · {project.companyOrContext}
               </span>
             </div>
 
-            <h2 className="font-pixel text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F1E8]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               {project.title}
             </h2>
-            <p className="text-sm sm:text-base font-mono text-[#D89A5B]">
-              {project.subtitle}
-            </p>
+            <p className="text-sm sm:text-base text-[#D89A5B]">{project.subtitle}</p>
           </div>
 
-          {/* Visual Thumbnail */}
-          <div className="mt-6 border border-[#F5F1E8]/15">
+          {/* Preview Screenshot / Architecture Visual */}
+          <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
             <ProjectThumbnail
               theme={project.thumbnailTheme}
+              title={project.title}
               accentColor={project.accentColor}
+              previewImage={project.previewImage}
+              liveUrl={project.liveDemoUrl}
             />
           </div>
 
-          {/* Core Description */}
-          <div className="mt-6 space-y-4 text-[#F5F1E8]/90 text-sm sm:text-base font-light leading-relaxed">
-            <p>{project.fullDescription}</p>
-          </div>
+          {/* Description */}
+          <p className="mt-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            {project.fullDescription}
+          </p>
 
-          {/* Problem & Solution Grid */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-            <div className="border border-[#F5F1E8]/12 bg-[#0D0D10] p-4">
-              <span className="font-pixel text-xs uppercase text-[#D89A5B] font-bold block">
-                [ PROBLEM STATEMENT ]
+          {/* Problem & Solution */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C10] p-4 space-y-1.5">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#D89A5B] font-semibold">
+                Problem Statement
               </span>
-              <p className="mt-2 text-[#B8B3AA] leading-relaxed font-sans text-sm">
+              <p className="text-sm text-zinc-400 leading-relaxed">
                 {project.problemStatement}
               </p>
             </div>
-            <div className="border border-[#F5F1E8]/12 bg-[#0D0D10] p-4">
-              <span className="font-pixel text-xs uppercase text-[#7CE0D3] font-bold block">
-                [ SOLUTION ARCHITECTURE ]
+            <div className="rounded-xl border border-white/[0.08] bg-[#0B0C10] p-4 space-y-1.5">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#7CE0D3] font-semibold">
+                Solution Overview
               </span>
-              <p className="mt-2 text-[#B8B3AA] leading-relaxed font-sans text-sm">
+              <p className="text-sm text-zinc-400 leading-relaxed">
                 {project.solutionOverview}
               </p>
             </div>
@@ -130,38 +132,38 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Key Features */}
           <div className="mt-6">
-            <h3 className="font-pixel text-sm uppercase text-[#F5F1E8] mb-3 flex items-center gap-2 font-bold">
-              <CheckCircle2 className="h-4 w-4 text-[#D89A5B]" /> KEY FEATURES
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-3 flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-[#D89A5B]" /> Key Features
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {project.keyFeatures.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2 border border-[#F5F1E8]/10 bg-[#0D0D10] p-3 text-[#B8B3AA]"
+                  className="flex items-start gap-2.5 rounded-lg border border-white/[0.06] bg-[#0B0C10] p-3 text-xs sm:text-sm text-zinc-300"
                 >
-                  <span className="text-[#D89A5B] font-bold font-pixel">▸</span>
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#D89A5B] shrink-0" />
                   <span className="leading-relaxed">{feat}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Tech Stack Breakdown */}
-          <div className="mt-6 border border-[#F5F1E8]/15 bg-[#0D0D10] p-5 shadow-[3px_3px_0_0_#000]">
-            <div className="flex items-center gap-2 mb-4 font-pixel text-sm text-[#D89A5B] font-bold">
+          {/* Technology Stack */}
+          <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#0B0C10] p-5">
+            <div className="flex items-center gap-2 mb-4 text-sm font-semibold text-[#D89A5B]">
               <Layers className="h-4 w-4" />
-              <span>TECHNOLOGY STACK</span>
+              <span>Technology Stack</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono">
-              <div className="bg-[#141419] p-3 border border-[#F5F1E8]/10">
-                <div className="flex items-center gap-1.5 text-[#D89A5B] mb-2 font-bold font-pixel">
-                  <Code2 className="h-3.5 w-3.5" /> Frontend
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+              <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
+                <div className="flex items-center gap-1.5 text-white mb-2 font-medium">
+                  <Code2 className="h-3.5 w-3.5 text-[#D89A5B]" /> Frontend
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {project.techStack.frontend.map((item) => (
                     <span
                       key={item}
-                      className="bg-[#0D0D10] px-1.5 py-0.5 text-[#F5F1E8] border border-[#F5F1E8]/10"
+                      className="rounded bg-[#0B0C10] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
                     >
                       {item}
                     </span>
@@ -169,15 +171,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              <div className="bg-[#141419] p-3 border border-[#F5F1E8]/10">
-                <div className="flex items-center gap-1.5 text-[#F5F1E8] mb-2 font-bold font-pixel">
+              <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
+                <div className="flex items-center gap-1.5 text-white mb-2 font-medium">
                   <Server className="h-3.5 w-3.5 text-[#D89A5B]" /> Backend
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {project.techStack.backend.map((item) => (
                     <span
                       key={item}
-                      className="bg-[#0D0D10] px-1.5 py-0.5 text-[#F5F1E8] border border-[#F5F1E8]/10"
+                      className="rounded bg-[#0B0C10] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
                     >
                       {item}
                     </span>
@@ -185,15 +187,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              <div className="bg-[#141419] p-3 border border-[#F5F1E8]/10">
-                <div className="flex items-center gap-1.5 text-[#7CE0D3] mb-2 font-bold font-pixel">
-                  <Database className="h-3.5 w-3.5" /> Database
+              <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
+                <div className="flex items-center gap-1.5 text-white mb-2 font-medium">
+                  <Database className="h-3.5 w-3.5 text-[#7CE0D3]" /> Database
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {project.techStack.database.map((item) => (
                     <span
                       key={item}
-                      className="bg-[#0D0D10] px-1.5 py-0.5 text-[#7CE0D3] border border-[#F5F1E8]/10"
+                      className="rounded bg-[#0B0C10] px-2 py-0.5 font-mono text-[11px] text-[#7CE0D3]"
                     >
                       {item}
                     </span>
@@ -201,15 +203,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              <div className="bg-[#141419] p-3 border border-[#F5F1E8]/10">
-                <div className="flex items-center gap-1.5 text-[#B8B3AA] mb-2 font-bold font-pixel">
-                  <Wrench className="h-3.5 w-3.5 text-[#D89A5B]" /> Tooling
+              <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
+                <div className="flex items-center gap-1.5 text-white mb-2 font-medium">
+                  <Wrench className="h-3.5 w-3.5 text-zinc-400" /> Tooling
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {project.techStack.tooling.map((item) => (
                     <span
                       key={item}
-                      className="bg-[#0D0D10] px-1.5 py-0.5 text-[#F5F1E8] border border-[#F5F1E8]/10"
+                      className="rounded bg-[#0B0C10] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
                     >
                       {item}
                     </span>
@@ -219,17 +221,21 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Modal Action Footer */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F1E8]/10 pt-5">
+          {/* Modal Footer */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
             <div className="flex flex-wrap items-center gap-3">
               {project.liveDemoUrl && (
                 <a
                   href={project.liveDemoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="pixel-btn !py-2 !px-4 !text-xs"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#D89A5B] px-4 py-2 text-xs font-semibold text-[#0B0C10] hover:bg-[#E5AA6D] transition-colors"
                 >
-                  <span>LIVE DEMO</span>
+                  <span>
+                    {project.liveDemoUrl.includes("kawanapex.site")
+                      ? "Visit kawanapex.site"
+                      : "Open Live Website"}
+                  </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -238,15 +244,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="pixel-btn-outline !py-2 !px-4 !text-xs"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white hover:border-[#D89A5B]/60 transition-colors"
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
-                  <span>GITHUB REPO</span>
+                  <span>GitHub Repository</span>
                 </a>
               )}
               {!project.liveDemoUrl && !project.githubUrl && (
-                <span className="font-mono text-xs text-[#B8B3AA]">
-                  {"// Proprietary or private repository (walkthrough available on request)"}
+                <span className="font-mono text-xs text-zinc-500">
+                  Private internal repository (walkthrough available during interview)
                 </span>
               )}
             </div>
@@ -254,9 +260,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="pixel-btn-outline !py-2 !px-4 !text-xs"
+              className="rounded-xl border border-white/15 px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
             >
-              CLOSE
+              Close
             </button>
           </div>
         </motion.div>

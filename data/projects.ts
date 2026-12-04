@@ -14,6 +14,7 @@ export interface Project {
   featured: boolean;
   period: string;
   companyOrContext: string;
+  previewImage?: string;
   thumbnailTheme:
     | "hiring"
     | "onboarding"
@@ -45,15 +46,16 @@ export const PROJECTS: Project[] = [
     title: "Kawan Apex – Open Hiring & Recruitment System",
     subtitle: "End-to-End Talent Acquisition & Applicant Tracking Platform",
     category: "Business System",
-    status: "Production (Internal)",
+    status: "Live",
     featured: true,
     period: "2024",
     companyOrContext: "PT. Apex Mitra Prima (Maganghub)",
+    previewImage: "/images/kawanapex-landing.png",
     thumbnailTheme: "hiring",
     shortDescription:
-      "A centralized web platform built to digitize job postings, candidate registration, recruitment stages, and hiring manager evaluations for PT. Apex Mitra Prima.",
+      "Live recruitment platform (kawanapex.site) built to digitize job postings, candidate registration, recruitment stages, and hiring manager evaluations for PT. Apex Mitra Prima.",
     fullDescription:
-      "Kawan Apex Open Hiring is a dedicated recruitment portal and applicant tracking system developed during the Maganghub Business System Development program at PT. Apex Mitra Prima. It connects public job applicants directly with internal HR workflows, providing structured pipeline stages and clear evaluation visibility.",
+      "Kawan Apex Open Hiring (live at kawanapex.site) is the public career portal and applicant tracking system developed during the Maganghub Business System Development program at PT. Apex Mitra Prima. It connects job applicants directly with internal HR workflows, providing transparent pipeline stages and structured candidate evaluation.",
     problemStatement:
       "Recruitment workflows previously relied on scattered email attachments, manual spreadsheets, and ad-hoc chat updates, making applicant tracking slow and prone to missed follow-ups.",
     solutionOverview:
@@ -72,7 +74,7 @@ export const PROJECTS: Project[] = [
       tooling: ["Git", "Figma", "VS Code"],
     },
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express.js", "SQLite", "Knex.js"],
-    liveDemoUrl: null,
+    liveDemoUrl: "https://kawanapex.site",
     githubUrl: null,
     accentColor: "#D89A5B",
   },

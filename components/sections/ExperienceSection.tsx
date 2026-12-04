@@ -7,155 +7,92 @@ import {
   EXPERIENCES,
 } from "@/data/experience";
 import RevealOnScroll from "../animations/RevealOnScroll";
-import { Building2, Calendar, MapPin, Flag } from "lucide-react";
+import { Building2, Calendar, MapPin } from "lucide-react";
 
 export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative py-24 sm:py-32 bg-[#0D0D10] text-[#F5F1E8] overflow-hidden border-t-2 border-[#D89A5B]/20"
+      className="py-20 sm:py-24 bg-[#0B0C10] text-[#F4F4F5] border-b border-white/[0.06]"
     >
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-[#D89A5B]/5 blur-[130px]" />
-
-      {/* Decorative Pixel Watermark */}
-      <div
-        className="pointer-events-none absolute -left-4 top-8 select-none font-pixel text-8xl sm:text-9xl font-bold text-white/[0.03]"
-        aria-hidden="true"
-      >
-        03 // EXP
-      </div>
-
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-3">
-          <RevealOnScroll direction="up">
-            <span className="pixel-badge">
-              <Flag className="h-3 w-3" />
-              03 // EXPERIENCE
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <RevealOnScroll direction="up">
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
+              03 · Experience
             </span>
-          </RevealOnScroll>
-
-          <RevealOnScroll direction="up" delay={0.1}>
-            <h2 className="font-pixel text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F1E8]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
               {EXPERIENCE_HEADLINE}
             </h2>
-          </RevealOnScroll>
-
-          <RevealOnScroll direction="up" delay={0.2}>
-            <p className="text-sm sm:text-base text-[#B8B3AA] font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
               {EXPERIENCE_SUBTITLE}
             </p>
-          </RevealOnScroll>
-        </div>
+          </div>
+        </RevealOnScroll>
 
-        {/* Vertical Timeline */}
-        <div className="mt-14 sm:mt-20 relative">
-          <div className="absolute top-2 bottom-6 left-4 sm:left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b from-[#D89A5B] via-[#7CE0D3]/40 to-transparent" />
-
-          <div className="space-y-12 sm:space-y-16">
-            {EXPERIENCES.map((exp, idx) => {
-              const isEven = idx % 2 === 0;
-
-              return (
-                <div
-                  key={exp.id}
-                  className={`relative flex flex-col sm:flex-row items-start ${
-                    isEven ? "sm:flex-row-reverse" : ""
-                  }`}
-                >
-                  {/* Pixel Timeline Node */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 top-3 flex h-6 w-6 items-center justify-center bg-[#D89A5B] text-[#0D0D10] font-pixel text-xs font-bold shadow-[2px_2px_0_0_#000] z-10">
-                    0{idx + 1}
+        {/* Clean Resume-Style Experience List */}
+        <div className="mt-10 space-y-6">
+          {EXPERIENCES.map((exp) => (
+            <RevealOnScroll key={exp.id} direction="up">
+              <div className="surface-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                {/* Left Metadata */}
+                <div className="lg:col-span-4 space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#D89A5B]">
+                    <Calendar className="h-3.5 w-3.5" />
+                    <span>{exp.year}</span>
                   </div>
 
-                  {/* Content Card */}
-                  <div className="pl-12 sm:pl-0 sm:w-1/2 sm:px-8">
-                    <RevealOnScroll direction={isEven ? "left" : "right"}>
-                      <div className="pixel-box p-6 space-y-4 bg-[#141419]">
-                        {/* Header Metadata */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#B8B3AA]">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="pixel-badge !py-0.5">
-                              <Calendar className="h-3 w-3" />
-                              {exp.year}
-                            </span>
-                            {exp.program && (
-                              <span className="pixel-badge !py-0.5 !border-[#7CE0D3]/50 !text-[#7CE0D3] !bg-[#7CE0D3]/10">
-                                Program: {exp.program}
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <MapPin className="h-3 w-3 text-[#D89A5B]" />
-                            <span>{exp.location}</span>
-                          </div>
-                        </div>
+                  <h3 className="text-xl font-semibold text-white">
+                    {exp.role}
+                  </h3>
 
-                        {/* Company & Role */}
-                        <div>
-                          <div className="flex items-center gap-2 text-sm font-mono text-[#D89A5B] font-bold">
-                            <Building2 className="h-4 w-4" />
-                            <span>{exp.company}</span>
-                          </div>
-                          <h3 className="font-pixel text-2xl sm:text-3xl text-[#F5F1E8] font-bold leading-snug mt-1">
-                            {exp.role}
-                          </h3>
-                        </div>
+                  <div className="flex items-center gap-2 text-sm text-zinc-300">
+                    <Building2 className="h-4 w-4 text-zinc-400 shrink-0" />
+                    <span>{exp.company}</span>
+                  </div>
 
-                        {/* Focus Areas Highlight */}
-                        <div className="flex flex-wrap gap-1.5">
-                          {exp.focusAreas.map((area) => (
-                            <span
-                              key={area}
-                              className="font-mono text-[10px] px-2 py-0.5 border border-[#D89A5B]/30 bg-[#D89A5B]/10 text-[#F5F1E8]"
-                            >
-                              {area}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Summary */}
-                        <p className="text-sm text-[#B8B3AA] font-light leading-relaxed">
-                          {exp.summary}
-                        </p>
-
-                        {/* Contributions */}
-                        <div className="space-y-2 pt-3 border-t border-[#F5F1E8]/8">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#D89A5B] font-bold block">
-                            Key Contributions &amp; Systems Delivered:
-                          </span>
-                          <ul className="space-y-1.5">
-                            {exp.keyContributions.map((contrib, cIdx) => (
-                              <li
-                                key={cIdx}
-                                className="flex items-start gap-2 text-xs text-[#B8B3AA] font-light leading-relaxed"
-                              >
-                                <span className="text-[#D89A5B] mt-0.5 shrink-0">▸</span>
-                                <span>{contrib}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-1.5 pt-2">
-                          {exp.skills.map((skill) => (
-                            <span
-                              key={skill}
-                              className="font-mono text-[10px] px-2 py-0.5 border border-[#F5F1E8]/12 bg-[#0D0D10] text-[#B8B3AA]"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </RevealOnScroll>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {exp.program && (
+                      <span className="rounded-md bg-[#7CE0D3]/10 border border-[#7CE0D3]/25 px-2.5 py-0.5 font-mono text-[11px] text-[#7CE0D3]">
+                        Program: {exp.program}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-xs text-zinc-400">
+                      <MapPin className="h-3.5 w-3.5 text-zinc-500" />
+                      {exp.location}
+                    </span>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Right Contributions & Skills */}
+                <div className="lg:col-span-8 space-y-4">
+                  <p className="text-sm text-zinc-300 leading-relaxed">
+                    {exp.summary}
+                  </p>
+
+                  <ul className="space-y-2 text-sm text-zinc-400">
+                    {exp.keyContributions.map((contrib, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#D89A5B] shrink-0" />
+                        <span className="leading-relaxed">{contrib}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {exp.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </RevealOnScroll>
+          ))}
         </div>
       </div>
     </section>

@@ -1,97 +1,78 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Project } from "@/data/projects";
 
-/**
- * Generates bespoke, crisp Pixel-UI thumbnail artwork for each project.
- * Zero broken image dependencies and uniquely tailored to each system's workflow.
- */
 export default function ProjectThumbnail({
   theme,
+  title,
   accentColor,
+  previewImage,
+  liveUrl,
+  compact = false,
 }: {
   theme: Project["thumbnailTheme"];
+  title: string;
   accentColor: string;
+  previewImage?: string;
+  liveUrl?: string | null;
+  compact?: boolean;
 }) {
-  return (
-    <div className="relative h-48 w-full overflow-hidden border-b-2 border-[#F5F1E8]/12 bg-[#0B0B0E] p-4 flex flex-col justify-between select-none">
-      {/* Subtle Pixel Grid Background */}
+  // Real Website Landing Page Preview (e.g., kawanapex.site)
+  if (previewImage) {
+    return (
       <div
-        className="pointer-events-none absolute inset-0 opacity-15"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(245, 241, 232, 0.35) 1px, transparent 1px)",
-          backgroundSize: "12px 12px",
-        }}
-      />
+        className={`relative w-full overflow-hidden border-b border-white/[0.08] bg-[#0B0C10] ${
+          compact ? "aspect-[16/10]" : "aspect-[16/9]"
+        }`}
+      >
+        <Image
+          src={previewImage}
+          alt={`${title} landing page preview`}
+          fill
+          sizes="(max-width: 768px) 100vw, 560px"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#121318]/80 to-transparent" />
+        {liveUrl && (
+          <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0B0C10]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[11px] text-[#7CE0D3]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#7CE0D3]" />
+            <span>{liveUrl.replace(/^https?:\/\//, "")}</span>
+          </div>
+        )}
+      </div>
+    );
+  }
 
-      {/* Ambient Accent Glow */}
+  // Clean Minimal Conceptual Previews for Internal/Private Projects
+  return (
+    <div
+      className={`relative w-full overflow-hidden border-b border-white/[0.08] bg-[#0E0F14] p-5 flex flex-col justify-between select-none ${
+        compact ? "aspect-[16/10]" : "aspect-[16/9]"
+      }`}
+    >
       <div
-        className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full blur-3xl opacity-25 transition-opacity duration-300 group-hover:opacity-45"
+        className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full blur-3xl opacity-20"
         style={{ backgroundColor: accentColor }}
       />
 
-      {/* Top Window Chrome */}
-      <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-[#B8B3AA]">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-[#EF4444]" />
-          <span className="h-2 w-2 bg-[#F59E0B]" />
-          <span className="h-2 w-2 bg-[#10B981]" />
-          <span className="ml-1.5 uppercase tracking-wider text-[#F5F1E8]/70">
-            {theme}.sys
-          </span>
-        </div>
+      <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+        <span className="uppercase tracking-wider">{theme.replace("-", " ")}</span>
         <span
-          className="px-1.5 py-0.5 border text-[9px]"
+          className="rounded-md px-2 py-0.5 text-[10px] font-medium"
           style={{
-            borderColor: `${accentColor}55`,
             color: accentColor,
-            backgroundColor: `${accentColor}14`,
+            backgroundColor: `${accentColor}15`,
           }}
         >
-          UI PREVIEW
+          System Architecture
         </span>
       </div>
 
-      {/* Bespoke Visual Mockup per Project */}
-      <div className="relative z-10 mt-3 flex-1 flex items-center justify-center">
-        {theme === "hiring" && (
-          <div className="w-full grid grid-cols-4 gap-1.5 font-mono text-[9px]">
-            {[
-              { stage: "APPLIED", count: "Open", active: false },
-              { stage: "SCREEN", count: "Review", active: true },
-              { stage: "INTERVIEW", count: "Panel", active: false },
-              { stage: "HIRED", count: "Offer", active: false },
-            ].map((col, idx) => (
-              <div
-                key={idx}
-                className="border p-2 bg-[#141419] space-y-1.5"
-                style={{
-                  borderColor: col.active ? accentColor : "rgba(245,241,232,0.12)",
-                }}
-              >
-                <div
-                  className="text-[8px] font-bold truncate"
-                  style={{ color: col.active ? accentColor : "#B8B3AA" }}
-                >
-                  {col.stage}
-                </div>
-                <div className="h-2 w-full bg-[#F5F1E8]/15" />
-                <div className="h-2 w-3/4 bg-[#F5F1E8]/10" />
-                <div
-                  className="text-[8px] pt-1"
-                  style={{ color: col.active ? accentColor : "#75604D" }}
-                >
-                  [{col.count}]
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
+      <div className="relative z-10 flex-1 flex items-center justify-center pt-2">
         {theme === "onboarding" && (
-          <div className="w-full space-y-2 font-mono text-[9px]">
+          <div className="w-full max-w-sm space-y-2 text-xs">
             {[
               { label: "01. Identity & Tax Verification", done: true },
               { label: "02. Digital Compliance Checklist", done: true },
@@ -99,18 +80,18 @@ export default function ProjectThumbnail({
             ].map((step, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between border border-[#F5F1E8]/12 bg-[#141419] px-2.5 py-1.5"
+                className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#14161D] px-3 py-2"
               >
-                <span className="text-[#F5F1E8]/85 truncate">{step.label}</span>
+                <span className="text-zinc-200 truncate text-xs">{step.label}</span>
                 <span
-                  className="px-1.5 py-0.5 text-[8px] font-bold"
+                  className="font-mono text-[10px] px-2 py-0.5 rounded"
                   style={{
-                    color: step.done ? "#0D0D10" : accentColor,
+                    color: step.done ? "#0B0C10" : accentColor,
                     backgroundColor: step.done ? accentColor : "transparent",
-                    border: `1px solid ${accentColor}`,
+                    border: `1px solid ${accentColor}66`,
                   }}
                 >
-                  {step.done ? "DONE" : "NEXT"}
+                  {step.done ? "Done" : "Pending"}
                 </span>
               </div>
             ))}
@@ -118,27 +99,27 @@ export default function ProjectThumbnail({
         )}
 
         {theme === "satupintu" && (
-          <div className="w-full grid grid-cols-12 gap-2 font-mono text-[9px]">
-            <div className="col-span-4 border border-[#F5F1E8]/12 bg-[#141419] p-2 space-y-1.5">
-              <div className="h-2.5 w-full bg-[#E8B059]/80" />
-              <div className="h-1.5 w-4/5 bg-[#F5F1E8]/20" />
-              <div className="h-1.5 w-3/4 bg-[#F5F1E8]/15" />
-              <div className="h-1.5 w-5/6 bg-[#F5F1E8]/15" />
+          <div className="w-full max-w-sm grid grid-cols-12 gap-2.5">
+            <div className="col-span-4 rounded-lg border border-white/[0.08] bg-[#14161D] p-2.5 space-y-2">
+              <div className="h-2.5 w-full rounded bg-[#E8B059]/75" />
+              <div className="h-2 w-4/5 rounded bg-white/15" />
+              <div className="h-2 w-3/4 rounded bg-white/10" />
+              <div className="h-2 w-5/6 rounded bg-white/10" />
             </div>
-            <div className="col-span-8 border border-[#F5F1E8]/12 bg-[#141419] p-2 space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-[#E8B059] font-bold">SATUPINTU HUB</span>
-                <span className="text-[#7CE0D3] text-[8px]">MONITORING</span>
+            <div className="col-span-8 rounded-lg border border-white/[0.08] bg-[#14161D] p-2.5 space-y-2.5">
+              <div className="flex justify-between items-center text-[10px] font-mono">
+                <span className="text-[#E8B059] font-semibold">SatuPintu Hub</span>
+                <span className="text-[#7CE0D3]">Monitoring</span>
               </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                <div className="h-8 border border-[#F5F1E8]/10 bg-[#0D0D10] p-1">
-                  <div className="h-1.5 w-8 bg-[#E8B059]" />
+              <div className="grid grid-cols-3 gap-2">
+                <div className="h-9 rounded bg-[#0B0C10] border border-white/[0.06] p-1.5">
+                  <div className="h-1.5 w-8 rounded bg-[#E8B059]" />
                 </div>
-                <div className="h-8 border border-[#F5F1E8]/10 bg-[#0D0D10] p-1">
-                  <div className="h-1.5 w-6 bg-[#7CE0D3]" />
+                <div className="h-9 rounded bg-[#0B0C10] border border-white/[0.06] p-1.5">
+                  <div className="h-1.5 w-6 rounded bg-[#7CE0D3]" />
                 </div>
-                <div className="h-8 border border-[#F5F1E8]/10 bg-[#0D0D10] p-1">
-                  <div className="h-1.5 w-10 bg-[#F5F1E8]/60" />
+                <div className="h-9 rounded bg-[#0B0C10] border border-white/[0.06] p-1.5">
+                  <div className="h-1.5 w-10 rounded bg-white/40" />
                 </div>
               </div>
             </div>
@@ -146,74 +127,62 @@ export default function ProjectThumbnail({
         )}
 
         {theme === "cv-screening" && (
-          <div className="w-full flex items-center gap-3 font-mono text-[9px]">
-            <div className="w-1/3 border border-[#A78BFA]/50 bg-[#141419] p-2.5 space-y-1.5">
-              <div className="text-[#A78BFA] font-bold text-[8px]">RESUME.PDF</div>
-              <div className="h-1.5 w-full bg-[#F5F1E8]/25" />
-              <div className="h-1.5 w-4/5 bg-[#F5F1E8]/15" />
-              <div className="h-1.5 w-full bg-[#F5F1E8]/20" />
-              <div className="h-1.5 w-2/3 bg-[#A78BFA]/50" />
+          <div className="w-full max-w-sm flex items-center gap-3 text-[11px]">
+            <div className="w-1/3 rounded-lg border border-[#A78BFA]/35 bg-[#14161D] p-2.5 space-y-1.5">
+              <div className="font-mono text-[9px] text-[#A78BFA] font-semibold">
+                RESUME.PDF
+              </div>
+              <div className="h-1.5 w-full rounded bg-white/20" />
+              <div className="h-1.5 w-4/5 rounded bg-white/15" />
+              <div className="h-1.5 w-full rounded bg-white/15" />
             </div>
-            <div className="text-[#A78BFA] font-pixel text-sm">→</div>
-            <div className="flex-1 border border-[#F5F1E8]/12 bg-[#141419] p-2.5 space-y-1.5">
-              <div className="flex justify-between text-[#F5F1E8]">
-                <span>SKILLS MATCH</span>
-                <span className="text-[#A78BFA] font-bold">FILTERED</span>
+            <div className="text-[#A78BFA] font-mono">→</div>
+            <div className="flex-1 rounded-lg border border-white/[0.08] bg-[#14161D] p-2.5 space-y-2">
+              <div className="flex justify-between font-mono text-[10px]">
+                <span className="text-zinc-200">Qualification Match</span>
+                <span className="text-[#A78BFA]">Shortlisted</span>
               </div>
-              <div className="h-2 w-full bg-[#0D0D10] border border-[#F5F1E8]/10">
-                <div className="h-full w-4/5 bg-[#A78BFA]" />
-              </div>
-              <div className="flex gap-1 pt-0.5">
-                <span className="px-1 bg-[#A78BFA]/20 text-[#A78BFA] text-[8px]">EDU</span>
-                <span className="px-1 bg-[#A78BFA]/20 text-[#A78BFA] text-[8px]">EXP</span>
-                <span className="px-1 bg-[#A78BFA]/20 text-[#A78BFA] text-[8px]">ROLE</span>
+              <div className="h-2 w-full rounded-full bg-[#0B0C10] overflow-hidden">
+                <div className="h-full w-4/5 rounded-full bg-[#A78BFA]" />
               </div>
             </div>
           </div>
         )}
 
         {theme === "aqiqah-sabian" && (
-          <div className="w-48 border-2 border-[#6EE7B7]/45 bg-[#141419] p-3 text-center space-y-1.5 shadow-[3px_3px_0_0_#000]">
-            <div className="font-mono text-[8px] tracking-widest text-[#6EE7B7] uppercase">
+          <div className="w-56 rounded-xl border border-[#6EE7B7]/35 bg-[#14161D] p-4 text-center space-y-2">
+            <div className="font-mono text-[10px] tracking-widest text-[#6EE7B7] uppercase">
               Digital Invitation
             </div>
-            <div className="font-pixel text-base font-bold text-[#F5F1E8]">
-              Aqiqah Sabian
-            </div>
-            <div className="mx-auto h-px w-12 bg-[#6EE7B7]/50" />
-            <div className="flex justify-center gap-2 pt-1 font-mono text-[8px] text-[#B8B3AA]">
-              <span className="border border-[#F5F1E8]/15 px-1.5 py-0.5">DATE</span>
-              <span className="border border-[#F5F1E8]/15 px-1.5 py-0.5">MAPS</span>
-              <span className="border border-[#F5F1E8]/15 px-1.5 py-0.5">WISHES</span>
+            <div className="text-lg font-semibold text-white">Aqiqah Sabian</div>
+            <div className="flex justify-center gap-2 pt-1 font-mono text-[10px] text-zinc-400">
+              <span className="rounded border border-white/10 px-2 py-0.5">Schedule</span>
+              <span className="rounded border border-white/10 px-2 py-0.5">Maps</span>
+              <span className="rounded border border-white/10 px-2 py-0.5">RSVP</span>
             </div>
           </div>
         )}
 
         {theme === "portfolio" && (
-          <div className="w-full border border-[#F59E0B]/40 bg-[#141419] p-3 flex items-center justify-between">
-            <div className="space-y-1.5 font-mono">
-              <div className="text-[8px] text-[#F59E0B]">PIXEL SPACE COSMOS</div>
-              <div className="font-pixel text-sm font-bold text-[#F5F1E8]">
-                SYAHRUL.DEV
+          <div className="w-full max-w-sm rounded-xl border border-white/[0.08] bg-[#14161D] p-4 flex items-center justify-between">
+            <div className="space-y-1">
+              <div className="font-mono text-[10px] text-[#F59E0B]">
+                PERSONAL PORTFOLIO
               </div>
-              <div className="text-[8px] text-[#B8B3AA]">Next.js · Framer Motion</div>
+              <div className="text-base font-semibold text-white">
+                Syahrul Ramadhana
+              </div>
+              <div className="text-xs text-zinc-400">Next.js · TypeScript · Tailwind</div>
             </div>
-            {/* Mini Pixel Planet + Astronaut */}
-            <svg
-              width="52"
-              height="44"
-              viewBox="0 0 26 22"
-              className="pixelated"
-              style={{ shapeRendering: "crispEdges" }}
-              aria-hidden="true"
-            >
-              <rect x="4" y="4" width="10" height="10" fill="#D89A5B" />
-              <rect x="2" y="6" width="14" height="6" fill="#D89A5B" />
-              <rect x="0" y="9" width="18" height="2" fill="#F5F1E8" />
-              <rect x="19" y="8" width="4" height="6" fill="#F5F1E8" />
-              <rect x="20" y="9" width="2" height="2" fill="#7CE0D3" />
-              <rect x="18" y="14" width="2" height="3" fill="#D89A5B" />
-            </svg>
+            <span className="rounded-full bg-[#F59E0B]/15 px-2.5 py-1 font-mono text-[10px] text-[#F59E0B]">
+              Live
+            </span>
+          </div>
+        )}
+
+        {theme === "hiring" && (
+          <div className="text-xs font-mono text-zinc-400">
+            Open Hiring &amp; Recruitment Pipeline
           </div>
         )}
       </div>

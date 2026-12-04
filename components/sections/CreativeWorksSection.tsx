@@ -9,30 +9,20 @@ import {
   CreativeWorkItem,
 } from "@/data/creativeWorks";
 import RevealOnScroll from "../animations/RevealOnScroll";
-import { Palette, X, Sparkles, Maximize2 } from "lucide-react";
+import { X, Sparkles, Maximize2 } from "lucide-react";
 
 function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
   const [bg, accent, fg] = item.palette;
 
   return (
     <div
-      className="relative h-52 w-full overflow-hidden border-b-2 border-[#F5F1E8]/12 p-5 flex flex-col justify-between select-none"
+      className="relative h-44 w-full overflow-hidden border-b border-white/[0.08] p-5 flex flex-col justify-between select-none"
       style={{ backgroundColor: bg }}
     >
-      {/* Dither dot pattern */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `radial-gradient(${accent}55 1px, transparent 1px)`,
-          backgroundSize: "10px 10px",
-        }}
-      />
-
-      {/* Top Meta Tag */}
-      <div className="relative z-10 flex items-center justify-between font-mono text-[9px]">
+      <div className="relative z-10 flex items-center justify-between font-mono text-[10px]">
         <span
-          className="px-2 py-0.5 border font-bold uppercase"
-          style={{ borderColor: accent, color: accent }}
+          className="rounded-md px-2 py-0.5 font-medium"
+          style={{ backgroundColor: `${accent}18`, color: accent }}
         >
           {item.category}
         </span>
@@ -41,41 +31,38 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
         </span>
       </div>
 
-      {/* Motif Graphic Illustration */}
       <div className="relative z-10 flex-1 flex items-center justify-center my-2">
         {item.motif === "recruitment" && (
           <div
-            className="w-full max-w-[210px] border-2 p-3 space-y-2 shadow-[3px_3px_0_0_#000]"
-            style={{ borderColor: accent, backgroundColor: "#141419" }}
+            className="w-full max-w-[210px] rounded-xl border p-3.5 space-y-2"
+            style={{ borderColor: `${accent}55`, backgroundColor: "#14161D" }}
           >
-            <div className="font-pixel text-xs font-bold" style={{ color: accent }}>
+            <div className="text-xs font-semibold" style={{ color: accent }}>
               WE ARE HIRING
             </div>
-            <div className="h-1.5 w-3/4 bg-[#F5F1E8]/30" />
-            <div className="h-1.5 w-1/2 bg-[#F5F1E8]/20" />
-            <div
-              className="inline-block px-2 py-0.5 text-[8px] font-mono font-bold"
-              style={{ backgroundColor: accent, color: "#0D0D10" }}
-            >
-              APPLY NOW →
-            </div>
+            <div className="h-1.5 w-3/4 rounded bg-white/25" />
+            <div className="h-1.5 w-1/2 rounded bg-white/15" />
           </div>
         )}
 
         {item.motif === "safety" && (
           <div className="flex items-center gap-3">
             <div
-              className="h-16 w-16 border-2 flex items-center justify-center font-pixel text-2xl font-bold shadow-[3px_3px_0_0_#000]"
-              style={{ borderColor: accent, color: accent, backgroundColor: "#0D0D10" }}
+              className="h-12 w-12 rounded-xl border flex items-center justify-center text-lg font-bold"
+              style={{
+                borderColor: `${accent}66`,
+                color: accent,
+                backgroundColor: "#0B0C10",
+              }}
             >
               !
             </div>
             <div className="space-y-1.5 font-mono">
-              <div className="text-[10px] font-bold" style={{ color: accent }}>
+              <div className="text-xs font-semibold" style={{ color: accent }}>
                 SAFETY FIRST
               </div>
-              <div className="h-1.5 w-24 bg-[#F5F1E8]/30" />
-              <div className="h-1.5 w-16 bg-[#F5F1E8]/20" />
+              <div className="h-1.5 w-24 rounded bg-white/25" />
+              <div className="h-1.5 w-16 rounded bg-white/15" />
             </div>
           </div>
         )}
@@ -83,66 +70,70 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
         {item.motif === "branding" && (
           <div className="flex items-center gap-3">
             <div className="grid grid-cols-2 gap-1">
-              <div className="h-6 w-6" style={{ backgroundColor: accent }} />
-              <div className="h-6 w-6 border border-[#F5F1E8]/40" />
-              <div className="h-6 w-6 bg-[#F5F1E8]/20" />
-              <div className="h-6 w-6" style={{ backgroundColor: fg }} />
+              <div className="h-5 w-5 rounded" style={{ backgroundColor: accent }} />
+              <div className="h-5 w-5 rounded border border-white/25" />
+              <div className="h-5 w-5 rounded bg-white/15" />
+              <div className="h-5 w-5 rounded" style={{ backgroundColor: fg }} />
             </div>
-            <div className="font-pixel text-sm font-bold" style={{ color: fg }}>
-              BRAND
-              <span className="block text-[10px] font-mono" style={{ color: accent }}>
-                GUIDELINES
-              </span>
+            <div>
+              <div className="text-sm font-semibold" style={{ color: fg }}>
+                Brand System
+              </div>
+              <div className="text-[11px] font-mono" style={{ color: accent }}>
+                Guidelines
+              </div>
             </div>
           </div>
         )}
 
         {item.motif === "poster" && (
           <div
-            className="w-28 h-32 border-2 p-2.5 flex flex-col justify-between shadow-[3px_3px_0_0_#000]"
-            style={{ borderColor: fg, backgroundColor: "#141419" }}
+            className="w-28 h-24 rounded-xl border p-3 flex flex-col justify-between"
+            style={{ borderColor: "rgba(255,255,255,0.2)", backgroundColor: "#14161D" }}
           >
-            <div className="font-pixel text-lg font-bold leading-none" style={{ color: accent }}>
+            <div className="text-base font-bold leading-none" style={{ color: accent }}>
               01
             </div>
-            <div className="space-y-1">
-              <div className="h-1.5 w-full" style={{ backgroundColor: fg }} />
-              <div className="h-1 w-2/3 opacity-50" style={{ backgroundColor: fg }} />
+            <div className="space-y-1.5">
+              <div className="h-1.5 w-full rounded" style={{ backgroundColor: fg }} />
+              <div
+                className="h-1 w-2/3 rounded opacity-45"
+                style={{ backgroundColor: fg }}
+              />
             </div>
           </div>
         )}
 
         {item.motif === "event" && (
           <div
-            className="w-full max-w-[200px] border-2 p-3 text-center space-y-1.5 shadow-[3px_3px_0_0_#000]"
-            style={{ borderColor: accent, backgroundColor: "#141419" }}
+            className="w-full max-w-[200px] rounded-xl border p-3.5 text-center space-y-1.5"
+            style={{ borderColor: `${accent}55`, backgroundColor: "#14161D" }}
           >
             <Sparkles className="h-4 w-4 mx-auto" style={{ color: accent }} />
-            <div className="font-pixel text-xs font-bold" style={{ color: fg }}>
-              EVENT VISUAL SUITE
+            <div className="text-xs font-semibold" style={{ color: fg }}>
+              Event Visual Suite
             </div>
-            <div className="text-[8px] font-mono opacity-75" style={{ color: accent }}>
-              DIGITAL &amp; PRINT ASSETS
+            <div className="text-[10px] font-mono opacity-80" style={{ color: accent }}>
+              Digital &amp; Print Assets
             </div>
           </div>
         )}
       </div>
 
-      {/* Color Swatches */}
-      <div className="relative z-10 flex items-center justify-between text-[9px] font-mono">
-        <div className="flex items-center gap-1">
+      <div className="relative z-10 flex items-center justify-between text-[10px] font-mono">
+        <div className="flex items-center gap-1.5">
           {item.palette.map((color) => (
             <span
               key={color}
-              className="h-2.5 w-2.5 border border-white/20"
+              className="h-2.5 w-2.5 rounded-full border border-white/20"
               style={{ backgroundColor: color }}
               title={color}
             />
           ))}
         </div>
-        <span className="inline-flex items-center gap-1 text-[#F5F1E8]/70 group-hover:text-[#D89A5B] transition-colors">
+        <span className="inline-flex items-center gap-1 text-zinc-400 group-hover:text-[#D89A5B] transition-colors">
           <Maximize2 className="h-3 w-3" />
-          PREVIEW
+          Preview
         </span>
       </div>
     </div>
@@ -161,55 +152,35 @@ export default function CreativeWorksSection() {
   return (
     <section
       id="creative-works"
-      className="relative py-24 sm:py-32 bg-[#0D0D10] text-[#F5F1E8] overflow-hidden border-t-2 border-[#D89A5B]/20"
+      className="py-20 sm:py-24 bg-[#0B0C10] text-[#F4F4F5] border-b border-white/[0.06]"
     >
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute top-1/3 right-0 h-[420px] w-[420px] rounded-full bg-[#A78BFA]/5 blur-[150px]" />
-
-      {/* Decorative Pixel Watermark */}
-      <div
-        className="pointer-events-none absolute -right-4 top-8 select-none font-pixel text-8xl sm:text-9xl font-bold text-white/[0.03]"
-        aria-hidden="true"
-      >
-        05 // ART
-      </div>
-
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#F5F1E8]/10">
-          <div className="max-w-2xl space-y-3">
-            <RevealOnScroll direction="up">
-              <span className="pixel-badge">
-                <Palette className="h-3 w-3" />
-                05 // CREATIVE WORKS
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <RevealOnScroll direction="up">
+            <div className="max-w-2xl space-y-2">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
+                05 · Creative Works
               </span>
-            </RevealOnScroll>
-
-            <RevealOnScroll direction="up" delay={0.1}>
-              <h2 className="font-pixel text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F1E8]">
-                VISUAL DESIGN GALLERY<span className="text-[#D89A5B]">.</span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                Visual &amp; Brand Design
               </h2>
-            </RevealOnScroll>
-
-            <RevealOnScroll direction="up" delay={0.18}>
-              <p className="text-sm sm:text-base text-[#B8B3AA] font-light leading-relaxed">
-                Visual communication works across poster design, recruitment campaigns,
-                workplace safety awareness, corporate branding, and event visual suites.
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                Selected visual communication across recruitment campaigns,
+                safety awareness posters, corporate branding, and event design.
               </p>
-            </RevealOnScroll>
-          </div>
+            </div>
+          </RevealOnScroll>
 
-          {/* Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {CREATIVE_CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-3 py-1.5 font-pixel text-xs border-2 transition-all cursor-pointer ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   activeCategory === category
-                    ? "bg-[#D89A5B] text-[#0D0D10] border-[#D89A5B] shadow-[3px_3px_0_0_#000] font-bold"
-                    : "bg-[#141419] text-[#B8B3AA] border-[#F5F1E8]/15 hover:border-[#D89A5B]/60"
+                    ? "bg-[#D89A5B] text-[#0B0C10] font-semibold"
+                    : "border border-white/10 bg-[#121318] text-zinc-400 hover:text-white"
                 }`}
               >
                 {category}
@@ -218,34 +189,34 @@ export default function CreativeWorksSection() {
           </div>
         </div>
 
-        {/* Gallery Cards */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Gallery Grid */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredWorks.map((item) => (
               <motion.button
                 key={item.id}
                 type="button"
                 layout
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
                 onClick={() => setSelectedWork(item)}
-                className="group pixel-box bg-[#141419] text-left flex flex-col justify-between overflow-hidden cursor-pointer"
+                className="group surface-card text-left flex flex-col justify-between overflow-hidden cursor-pointer"
               >
                 <CreativeArtworkThumbnail item={item} />
 
-                <div className="p-5 space-y-3">
+                <div className="p-5 space-y-2.5">
                   <div>
-                    <span className="font-mono text-[10px] text-[#D89A5B] block">
+                    <span className="font-mono text-[11px] text-[#D89A5B] block">
                       {item.context}
                     </span>
-                    <h3 className="font-pixel text-lg font-bold text-[#F5F1E8] group-hover:text-[#D89A5B] transition-colors mt-1">
+                    <h3 className="text-base font-semibold text-white group-hover:text-[#D89A5B] transition-colors mt-1">
                       {item.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#B8B3AA] font-light leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                     {item.description}
                   </p>
 
@@ -253,7 +224,7 @@ export default function CreativeWorksSection() {
                     {item.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="font-mono text-[10px] px-2 py-0.5 border border-[#F5F1E8]/12 bg-[#0D0D10] text-[#B8B3AA]"
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-300"
                       >
                         {tool}
                       </span>
@@ -266,7 +237,7 @@ export default function CreativeWorksSection() {
         </div>
       </div>
 
-      {/* Lightbox Preview Modal */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {selectedWork && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -275,18 +246,18 @@ export default function CreativeWorksSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedWork(null)}
-              className="fixed inset-0 bg-[#0D0D10]/90 backdrop-blur-md"
+              className="fixed inset-0 bg-[#0B0C10]/85 backdrop-blur-md"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              className="pixel-box relative w-full max-w-xl bg-[#141419] overflow-hidden z-10"
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              className="relative w-full max-w-xl rounded-2xl border border-white/10 bg-[#121318] overflow-hidden z-10 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setSelectedWork(null)}
-                className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center border border-[#F5F1E8]/25 bg-[#0D0D10] text-[#F5F1E8] hover:border-[#D89A5B] cursor-pointer"
+                className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0B0C10] text-zinc-300 hover:text-white cursor-pointer"
                 aria-label="Close creative preview"
               >
                 <X className="h-4 w-4" />
@@ -296,22 +267,24 @@ export default function CreativeWorksSection() {
 
               <div className="p-6 space-y-4">
                 <div>
-                  <span className="pixel-badge">{selectedWork.category}</span>
-                  <h3 className="font-pixel text-2xl font-bold text-[#F5F1E8] mt-2">
+                  <span className="rounded-full bg-[#D89A5B]/15 text-[#D89A5B] px-2.5 py-0.5 text-xs font-medium">
+                    {selectedWork.category}
+                  </span>
+                  <h3 className="text-xl font-semibold text-white mt-2">
                     {selectedWork.title}
                   </h3>
-                  <p className="font-mono text-xs text-[#D89A5B] mt-0.5">
+                  <p className="font-mono text-xs text-zinc-400 mt-0.5">
                     {selectedWork.context} · {selectedWork.year}
                   </p>
                 </div>
-                <p className="text-sm text-[#B8B3AA] font-light leading-relaxed">
+                <p className="text-sm text-zinc-300 leading-relaxed">
                   {selectedWork.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {selectedWork.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="font-mono text-xs px-2.5 py-1 border border-[#F5F1E8]/12 bg-[#0D0D10] text-[#F5F1E8]"
+                      className="rounded-md border border-white/[0.08] bg-[#0B0C10] px-2.5 py-1 font-mono text-xs text-zinc-300"
                     >
                       {tool}
                     </span>
