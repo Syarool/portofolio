@@ -117,43 +117,6 @@ export const PROJECTS: Project[] = [
     accentColor: "#7CE0D3",
   },
   {
-    id: "satupintu-kawan-apex",
-    slug: "satupintu-kawan-apex",
-    title: "SatuPintu Kawan Apex – Employee Management System",
-    subtitle: "Unified Internal Employee Directory & Operational Monitoring Hub",
-    category: "Enterprise Platform",
-    status: "Production (Internal)",
-    featured: true,
-    period: "2024 - 2025",
-    companyOrContext: "PT. Apex Mitra Prima (Maganghub)",
-    thumbnailTheme: "satupintu",
-    shortDescription:
-      "A single-portal employee management system centralizing employee records, internal monitoring, and operational HR coordination.",
-    fullDescription:
-      "SatuPintu Kawan Apex serves as the unified internal workspace (one-door gateway) for managing active employee profiles, monitoring administrative status, and streamlining internal business processes within PT. Apex Mitra Prima.",
-    problemStatement:
-      "Employee records and departmental status tracking were distributed across disconnected files, creating friction during administrative audits and operational monitoring.",
-    solutionOverview:
-      "Developed a centralized employee management portal consolidating employee data, departmental mapping, and system monitoring dashboards under one consistent architecture.",
-    keyFeatures: [
-      "Centralized Employee Master Data directory with fast search and filtering",
-      "Operational & administrative status monitoring dashboard",
-      "Seamless data continuity from Kawan Apex Onboarding records",
-      "Structured relational schema ensuring consistent employee history",
-      "UI/UX optimization tailored for daily HR and management workflows",
-    ],
-    techStack: {
-      frontend: ["React", "TypeScript", "Tailwind CSS"],
-      backend: ["Node.js", "Express.js", "REST API"],
-      database: ["SQLite", "PostgreSQL", "Knex.js"],
-      tooling: ["Git", "Figma", "VS Code"],
-    },
-    tags: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "System Monitoring"],
-    liveDemoUrl: null,
-    githubUrl: null,
-    accentColor: "#E8B059",
-  },
-  {
     id: "cv-screening-system",
     slug: "cv-screening-candidate-filtering",
     title: "CV Screening & Candidate Filtering System",
@@ -225,42 +188,5 @@ export const PROJECTS: Project[] = [
     liveDemoUrl: "https://undangan-sabian-aqiqah.vercel.app/",
     githubUrl: null,
     accentColor: "#6EE7B7",
-  },
-  {
-    id: "personal-portfolio-website",
-    slug: "personal-portfolio-website",
-    title: "Personal Portfolio Website",
-    subtitle: "Minimalist Developer Portfolio & Business System Showcase",
-    category: "Web Development",
-    status: "Live",
-    featured: true,
-    period: "2025",
-    companyOrContext: "Personal Brand — Syahrul Ramadhana",
-    thumbnailTheme: "portfolio",
-    shortDescription:
-      "A clean, fast dark-mode developer portfolio built with Next.js App Router and TypeScript to present business systems, live deployments, and structured case studies.",
-    fullDescription:
-      "Designed and engineered for technical and HR interviews to communicate both business system development experience and full-stack web execution. Combines minimalist typography, scannable case studies, live deployment previews, and responsive App Router performance.",
-    problemStatement:
-      "Conventional developer portfolios often feel cluttered and make it harder for reviewers and interviewers to quickly verify live production work and system architecture impact.",
-    solutionOverview:
-      "Engineered a clean, modular Next.js App Router portfolio featuring crisp dark surfaces, live product previews (such as kawanapex.site), data-driven case studies, and responsive mobile-first accessibility.",
-    keyFeatures: [
-      "Clean, scannable layout tailored for technical and HR interviews",
-      "Direct live production showcase and preview integration (kawanapex.site)",
-      "Data-driven project architecture with detailed Problem/Solution modal views",
-      "Curated Creative Works visual gallery with category filtering and preview lightbox",
-      "Self-hosted Next.js fonts and optimized static asset delivery",
-    ],
-    techStack: {
-      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React"],
-      backend: ["Next.js App Router"],
-      database: ["Data-Driven Static Configuration"],
-      tooling: ["Git", "GitHub", "Vercel", "VS Code"],
-    },
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Minimalist UI", "Vercel"],
-    liveDemoUrl: "https://syahrulramadhana-portfolio.vercel.app",
-    githubUrl: "https://github.com/Syarool/portofolio",
-    accentColor: "#F59E0B",
   },
 ];

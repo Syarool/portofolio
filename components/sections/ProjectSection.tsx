@@ -153,7 +153,7 @@ export default function ProjectSection() {
                 Selected Work &amp; Business Systems
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Six projects spanning enterprise hiring (live at{" "}
+                Four featured projects spanning enterprise hiring (live at{" "}
                 <a
                   href="https://kawanapex.site"
                   target="_blank"
@@ -162,7 +162,7 @@ export default function ProjectSection() {
                 >
                   kawanapex.site
                 </a>
-                ), employee onboarding, HR management, CV filtering, and web applications.
+                ), digital onboarding, CV filtering, and interactive web applications.
               </p>
             </div>
           </RevealOnScroll>
