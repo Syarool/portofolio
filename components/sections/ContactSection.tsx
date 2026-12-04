@@ -15,7 +15,7 @@ export default function ContactSection() {
   });
   const [mailtoHref, setMailtoHref] = useState<string | null>(null);
 
-  const emailAddress = "syahrul.ramadhana.dev@gmail.com";
+  const emailAddress = "syhrulr11@gmail.com";
 
   const handleCopyEmail = async () => {
     try {

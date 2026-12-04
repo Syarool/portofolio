@@ -44,7 +44,7 @@ export default function Footer() {
               <span>GitHub</span>
             </a>
             <a
-              href="mailto:syahrul.ramadhana.dev@gmail.com"
+              href="mailto:syhrulr11@gmail.com"
               className="inline-flex items-center gap-1.5 hover:text-[#D89A5B] transition-colors"
             >
               <Mail className="h-3.5 w-3.5" />
