@@ -116,9 +116,12 @@ function ProjectCard({
               <span>
                 {project.liveDemoUrl.includes("kawanapex.site")
                   ? "kawanapex.site"
+                  : project.liveDemoUrl.includes("undangan-sabian-aqiqah")
+                  ? "Live Invitation"
                   : "Live Demo"}
               </span>
-              {project.liveDemoUrl.includes("kawanapex.site") ? (
+              {project.liveDemoUrl.includes("kawanapex.site") ||
+              project.liveDemoUrl.includes("undangan-sabian-aqiqah") ? (
                 <ArrowUpRight className="h-3.5 w-3.5" />
               ) : (
                 <ExternalLink className="h-3 w-3" />

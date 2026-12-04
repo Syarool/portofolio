@@ -38,7 +38,7 @@ export default function ProjectThumbnail({
         {liveUrl && (
           <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0B0C10]/85 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[11px] text-[#7CE0D3]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#7CE0D3]" />
-            <span>{liveUrl.replace(/^https?:\/\//, "")}</span>
+            <span>{liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
           </div>
         )}
       </div>

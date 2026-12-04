@@ -16,12 +16,12 @@ export interface Project {
   companyOrContext: string;
   previewImage?: string;
   thumbnailTheme:
-    | "hiring"
-    | "onboarding"
-    | "satupintu"
-    | "cv-screening"
-    | "aqiqah-sabian"
-    | "portfolio";
+  | "hiring"
+  | "onboarding"
+  | "satupintu"
+  | "cv-screening"
+  | "aqiqah-sabian"
+  | "portfolio";
   shortDescription: string;
   fullDescription: string;
   problemStatement: string;
@@ -84,22 +84,23 @@ export const PROJECTS: Project[] = [
     title: "Kawan Apex – Employee Onboarding System",
     subtitle: "Paperless New-Hire Transition & Compliance Verification Portal",
     category: "Business System",
-    status: "Production (Internal)",
+    status: "Live",
     featured: true,
     period: "2024",
     companyOrContext: "PT. Apex Mitra Prima (Maganghub)",
+    previewImage: "/images/kawanapex-onboarding.png",
     thumbnailTheme: "onboarding",
     shortDescription:
-      "A guided digital onboarding ecosystem automating new employee document collection, compliance checklists, and pre-day-one readiness.",
+      "A guided 15-stage digital onboarding ecosystem on kawanapex.site automating new employee document collection, compliance checklists, and pre-day-one readiness.",
     fullDescription:
-      "Designed as the seamless continuation of the Kawan Apex ecosystem, the Employee Onboarding System transforms how newly hired candidates transition into active employees by replacing paper checklists and manual document verification with an interactive self-service portal.",
+      "Designed as the seamless continuation of the Kawan Apex ecosystem (kawanapex.site), the Employee Onboarding System transforms how newly hired candidates transition into active employees by replacing paper checklists and manual verification with a transparent 15-stage self-service portal.",
     problemStatement:
       "New hires previously faced repetitive physical paperwork, slow manual ID/tax verification across departments, and unclear onboarding milestones prior to starting.",
     solutionOverview:
-      "Engineered a step-by-step onboarding portal integrated with structured relational records, allowing HR teams to verify compliance documents digitally and track readiness in real time.",
+      "Engineered a step-by-step digital onboarding flow integrated into kawanapex.site with structured relational records, allowing HR teams to verify compliance documents, MCU/SBT status, and readiness in real time.",
     keyFeatures: [
-      "Interactive step-by-step onboarding checklist for newly accepted candidates",
-      "Digital upload and HR verification flow for identity, tax, and administrative documents",
+      "Guided 15-stage recruitment-to-onboarding flow (Registration, Training, Offering, MCU, SBT)",
+      "Digital upload and HR verification flow for identity, medical, and administrative documents",
       "Automated progress tracking from offer acceptance to Day-1 readiness",
       "Centralized employee initialization records linked directly from hiring data",
       "Clean, responsive UI designed to reduce candidate confusion",
@@ -111,7 +112,7 @@ export const PROJECTS: Project[] = [
       tooling: ["Git", "Figma", "Postman"],
     },
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express.js", "SQLite", "Knex.js"],
-    liveDemoUrl: null,
+    liveDemoUrl: "https://kawanapex.site",
     githubUrl: null,
     accentColor: "#7CE0D3",
   },
@@ -194,33 +195,34 @@ export const PROJECTS: Project[] = [
     title: "Digital Invitation – Aqiqah Sabian",
     subtitle: "Interactive Mobile-First Digital Event Invitation",
     category: "Web Experience",
-    status: "Completed",
+    status: "Live",
     featured: true,
     period: "2024",
     companyOrContext: "Event Web Design & Development",
+    previewImage: "/images/aqiqah-sabian-landing.png",
     thumbnailTheme: "aqiqah-sabian",
     shortDescription:
-      "An interactive, mobile-optimized digital invitation website featuring personalized guest greetings, schedule details, location guide, and wishes wall.",
+      "An interactive, mobile-optimized digital Aqiqah invitation (undangan-sabian-aqiqah.vercel.app) with animated cover, countdown timer, Google Maps guide, and personalized guest names.",
     fullDescription:
-      "A bespoke digital event invitation crafted for the Aqiqah celebration of Sabian. Engineered with warm visual storytelling, smooth entrance transitions, effortless mobile navigation, and interactive guest attendance & prayer notes.",
+      "A bespoke digital event invitation crafted for Tasyakuran Aqiqah Sabian Khabumi Adhinawa. Engineered with cosmic parallax visuals, custom dark/light adaptive theming, live event countdown, instant map navigation, and WhatsApp sharing.",
     problemStatement:
-      "Traditional printed invitations are static, costly to distribute across distant relatives, and cannot provide instant map navigation or dynamic guest wishes.",
+      "Traditional printed invitations are static, costly to distribute across distant relatives, and cannot provide dynamic guest personalization or one-tap map & calendar actions.",
     solutionOverview:
-      "Designed and built a fast, mobile-first digital invitation web app with custom visual framing, clear event schedule cards, Google Maps integration, and interactive guestbook feedback.",
+      "Designed and built a fast, lightweight mobile-first digital invitation web app with floating sky & planet animations, personalized URL guest greetings, Google Maps/Calendar integration, and WhatsApp share actions.",
     keyFeatures: [
-      "Personalized guest greeting parameter support via URL",
-      "Smooth section transitions and mobile-friendly single-hand layout",
-      "Event countdown, schedule breakdown, and venue navigation link",
-      "Interactive guest wishes and RSVP confirmation section",
+      "Personalized guest greeting name parsing directly via URL hash",
+      "Animated cosmic space cover with interactive 'Buka Undangan' entrance reveal",
+      "Live countdown timer, schedule card, Google Maps & Google Calendar integration",
+      "One-tap WhatsApp invitation sharing and adaptive light/dark theme support",
     ],
     techStack: {
-      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      backend: ["Next.js API Routes"],
-      database: ["Static / JSON Storage"],
-      tooling: ["Figma", "Git", "VS Code"],
+      frontend: ["HTML5", "CSS3 Animations", "JavaScript (Vanilla)", "Google Fonts"],
+      backend: ["Static Web Hosting"],
+      database: ["URL / Client-Side State"],
+      tooling: ["Vercel", "Figma", "VS Code"],
     },
-    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "UI/UX Design"],
-    liveDemoUrl: null,
+    tags: ["HTML5", "CSS3", "JavaScript", "Parallax UI", "Vercel"],
+    liveDemoUrl: "https://undangan-sabian-aqiqah.vercel.app/",
     githubUrl: null,
     accentColor: "#6EE7B7",
   },
