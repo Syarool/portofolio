@@ -56,8 +56,8 @@ export default function AboutSection() {
                 <Image
                   src={
                     altPhoto
-                      ? "/images/syahrul-portrait-side.jpg"
-                      : "/images/syahrul-portrait.jpg"
+                      ? "/images/syahrul-portrait.jpg"
+                      : "/images/syahrul-portrait-side.jpg"
                   }
                   alt="Syahrul Ramadhana — Developer and IT Enthusiast"
                   fill

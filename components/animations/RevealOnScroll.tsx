@@ -19,12 +19,12 @@ export default function RevealOnScroll({
   children,
   direction = "up",
   delay = 0,
-  duration = 0.7,
+  duration = 0.45,
   className,
   once = true,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: "-80px" });
+  const isInView = useInView(ref, { once, margin: "0px" });
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -34,13 +34,13 @@ export default function RevealOnScroll({
   const getInitial = () => {
     switch (direction) {
       case "up":
-        return { opacity: 0, y: 40 };
+        return { opacity: 0, y: 20 };
       case "down":
-        return { opacity: 0, y: -40 };
+        return { opacity: 0, y: -20 };
       case "left":
-        return { opacity: 0, x: 40 };
+        return { opacity: 0, x: 20 };
       case "right":
-        return { opacity: 0, x: -40 };
+        return { opacity: 0, x: -20 };
       case "scale":
         return { opacity: 0, scale: 0.92 };
       case "fade":
