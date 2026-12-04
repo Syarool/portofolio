@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ArrowUp, ExternalLink, Mail } from "lucide-react";
-import { GithubIcon } from "@/components/ui/BrandIcons";
+import { GithubIcon, InstagramIcon } from "@/components/ui/BrandIcons";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -42,6 +42,15 @@ export default function Footer() {
             >
               <GithubIcon className="h-3.5 w-3.5" />
               <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.instagram.com/sy.ramadhana"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#D89A5B] transition-colors"
+            >
+              <InstagramIcon className="h-3.5 w-3.5" />
+              <span>@sy.ramadhana</span>
             </a>
             <a
               href="mailto:syhrulr11@gmail.com"

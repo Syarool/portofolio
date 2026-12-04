@@ -145,13 +145,20 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-[#0B0C10] p-3 text-zinc-400">
-                  <InstagramIcon className="h-4 w-4 text-[#D89A5B] shrink-0" />
-                  <div className="text-xs">
-                    <span className="text-zinc-200 block">Instagram</span>
-                    <span className="text-zinc-500">Available upon email request</span>
+                <a
+                  href="https://www.instagram.com/sy.ramadhana"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0B0C10] p-3 text-zinc-200 hover:border-[#D89A5B]/50 hover:text-white transition-colors"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <InstagramIcon className="h-4 w-4 text-[#D89A5B] shrink-0" />
+                    <span className="font-mono text-xs">
+                      instagram.com/sy.ramadhana
+                    </span>
                   </div>
-                </div>
+                  <ArrowUpRight className="h-4 w-4 text-zinc-400" />
+                </a>
               </div>
             </div>
           </div>
