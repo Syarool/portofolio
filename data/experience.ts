@@ -19,7 +19,7 @@ export const EXPERIENCE_SUBTITLE =
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "apex-maganghub",
-    year: "2024 - 2025",
+    year: "2026 - Present",
     role: "Business System Development",
     company: "PT. Apex Mitra Prima",
     program: "Maganghub",
@@ -50,7 +50,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Node.js & Express",
       "SQLite & Knex.js",
     ],
-    isCurrent: false,
+    isCurrent: true,
   },
   {
     id: "independent-web-dev",
