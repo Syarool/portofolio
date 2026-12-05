@@ -1,8 +1,8 @@
 export type ProjectStatus =
-  | "Production (Internal)"
+  | "Produksi (Internal)"
   | "Live"
-  | "Completed"
-  | "Active Development";
+  | "Selesai"
+  | "Dalam Pengembangan";
 
 export interface Project {
   id: string;
@@ -16,12 +16,12 @@ export interface Project {
   companyOrContext: string;
   previewImage?: string;
   thumbnailTheme:
-  | "hiring"
-  | "onboarding"
-  | "satupintu"
-  | "cv-screening"
-  | "aqiqah-sabian"
-  | "portfolio";
+    | "hiring"
+    | "onboarding"
+    | "satupintu"
+    | "cv-screening"
+    | "aqiqah-sabian"
+    | "portfolio";
   shortDescription: string;
   fullDescription: string;
   problemStatement: string;
@@ -44,28 +44,28 @@ export const PROJECTS: Project[] = [
     id: "kawan-apex-hiring",
     slug: "kawan-apex-open-hiring",
     title: "Kawan Apex – Open Hiring & Recruitment System",
-    subtitle: "End-to-End Talent Acquisition & Applicant Tracking Platform",
-    category: "Business System",
+    subtitle: "Platform Rekrutmen & Pelacakan Pelamar Terintegrasi",
+    category: "Sistem Bisnis",
     status: "Live",
     featured: true,
-    period: "2024",
+    period: "2026",
     companyOrContext: "PT. Apex Mitra Prima (Maganghub)",
     previewImage: "/images/kawanapex-landing.png",
     thumbnailTheme: "hiring",
     shortDescription:
-      "Live recruitment platform (kawanapex.site) built to digitize job postings, candidate registration, recruitment stages, and hiring manager evaluations for PT. Apex Mitra Prima.",
+      "Platform rekrutmen resmi (kawanapex.site) yang dibangun untuk mendigitalisasi publikasi lowongan, pendaftaran kandidat, tahapan seleksi, dan evaluasi tim HR di PT. Apex Mitra Prima.",
     fullDescription:
-      "Kawan Apex Open Hiring (live at kawanapex.site) is the public career portal and applicant tracking system developed during the Maganghub Business System Development program at PT. Apex Mitra Prima. It connects job applicants directly with internal HR workflows, providing transparent pipeline stages and structured candidate evaluation.",
+      "Kawan Apex Open Hiring (aktif di kawanapex.site) merupakan portal karier publik dan sistem pelacakan pelamar yang dikembangkan dalam program Business System Development Maganghub di PT. Apex Mitra Prima. Sistem ini menghubungkan pelamar langsung ke alur kerja HR internal secara transparan dan terstruktur.",
     problemStatement:
-      "Recruitment workflows previously relied on scattered email attachments, manual spreadsheets, and ad-hoc chat updates, making applicant tracking slow and prone to missed follow-ups.",
+      "Proses rekrutmen sebelumnya masih mengandalkan lampiran email terpisah, spreadsheet manual, dan pembaruan lewat chat sehingga pelacakan kandidat lambat serta rawan terlewat.",
     solutionOverview:
-      "Built a full-stack recruitment platform with a responsive public career portal and an internal recruiter dashboard featuring multi-stage candidate progression, structured screening notes, and automated database persistence.",
+      "Membangun platform rekrutmen full-stack dengan portal karier publik yang responsif serta dashboard HR internal untuk mengelola tahapan seleksi, catatan evaluasi, dan penyimpanan basis data otomatis.",
     keyFeatures: [
-      "Public Career Portal with structured role requirements and streamlined application intake",
-      "Multi-stage Applicant Tracking Pipeline (Applied, Screening, Interview, Final Review, Hired)",
-      "Recruiter & Hiring Manager assessment views with status history",
-      "Automated validation for candidate profiles and uploaded CV documents",
-      "Role-based access permissions for HR and departmental reviewers",
+      "Portal Karier Publik dengan informasi lowongan terstruktur dan pendaftaran online yang ringkas",
+      "Pipeline Seleksi Bertahap (Lamaran Masuk, Screening, Interview, Review Akhir, Diterima)",
+      "Tampilan evaluasi untuk HR dan Hiring Manager lengkap dengan riwayat status kandidat",
+      "Validasi otomatis untuk kelengkapan profil kandidat dan dokumen CV yang diunggah",
+      "Pengaturan hak akses berbasis peran bagi tim HR dan peninjau tiap departemen",
     ],
     techStack: {
       frontend: ["React", "TypeScript", "Vite", "Tailwind CSS"],
@@ -82,28 +82,28 @@ export const PROJECTS: Project[] = [
     id: "kawan-apex-onboarding",
     slug: "kawan-apex-employee-onboarding",
     title: "Kawan Apex – Employee Onboarding System",
-    subtitle: "Paperless New-Hire Transition & Compliance Verification Portal",
-    category: "Business System",
+    subtitle: "Portal Transisi & Verifikasi Kepatuhan Karyawan Baru Tanpa Kertas",
+    category: "Sistem Bisnis",
     status: "Live",
     featured: true,
-    period: "2024",
+    period: "2026",
     companyOrContext: "PT. Apex Mitra Prima (Maganghub)",
     previewImage: "/images/kawanapex-onboarding.png",
     thumbnailTheme: "onboarding",
     shortDescription:
-      "A guided 15-stage digital onboarding ecosystem on kawanapex.site automating new employee document collection, compliance checklists, and pre-day-one readiness.",
+      "Ekosistem onboarding digital 15 tahap pada kawanapex.site yang mengotomatiskan pengumpulan dokumen karyawan baru, daftar periksa kepatuhan, serta kesiapan sebelum hari pertama kerja.",
     fullDescription:
-      "Designed as the seamless continuation of the Kawan Apex ecosystem (kawanapex.site), the Employee Onboarding System transforms how newly hired candidates transition into active employees by replacing paper checklists and manual verification with a transparent 15-stage self-service portal.",
+      "Dirancang sebagai kelanjutan langsung dari ekosistem Kawan Apex (kawanapex.site), Employee Onboarding System mengubah transisi kandidat yang diterima menjadi karyawan aktif melalui portal mandiri 15 tahap yang terpandu dan transparan.",
     problemStatement:
-      "New hires previously faced repetitive physical paperwork, slow manual ID/tax verification across departments, and unclear onboarding milestones prior to starting.",
+      "Karyawan baru sebelumnya harus mengurus dokumen fisik berulang kali, melalui verifikasi identitas/pajak manual antar divisi, serta menghadapi ketidakjelasan progres menjelang hari mulai kerja.",
     solutionOverview:
-      "Engineered a step-by-step digital onboarding flow integrated into kawanapex.site with structured relational records, allowing HR teams to verify compliance documents, MCU/SBT status, and readiness in real time.",
+      "Mengembangkan alur onboarding digital bertahap yang terintegrasi di kawanapex.site dengan basis data relasional terstruktur agar tim HR dapat memverifikasi dokumen, status MCU/SBT, dan kesiapan secara real time.",
     keyFeatures: [
-      "Guided 15-stage recruitment-to-onboarding flow (Registration, Training, Offering, MCU, SBT)",
-      "Digital upload and HR verification flow for identity, medical, and administrative documents",
-      "Automated progress tracking from offer acceptance to Day-1 readiness",
-      "Centralized employee initialization records linked directly from hiring data",
-      "Clean, responsive UI designed to reduce candidate confusion",
+      "Alur panduan 15 tahap rekrutmen hingga onboarding (Pendaftaran, Training, Offering, MCU, SBT)",
+      "Unggah dokumen digital dan verifikasi HR untuk data identitas, medis, dan administrasi",
+      "Pelacakan progres otomatis mulai dari persetujuan penawaran hingga siap bertugas",
+      "Rekam data inisialisasi karyawan yang terhubung langsung dengan data hasil rekrutmen",
+      "Antarmuka responsif dan jelas untuk meminimalkan kebingungan kandidat",
     ],
     techStack: {
       frontend: ["React", "TypeScript", "Vite", "Tailwind CSS"],
@@ -120,26 +120,26 @@ export const PROJECTS: Project[] = [
     id: "cv-screening-system",
     slug: "cv-screening-candidate-filtering",
     title: "CV Screening & Candidate Filtering System",
-    subtitle: "Qualification Benchmarking & Automated Resume Filtering Tool",
-    category: "System Analysis & Automation",
-    status: "Completed",
+    subtitle: "Sistem Tolok Ukur Kualifikasi & Penyaringan CV Otomatis",
+    category: "Analisis Sistem & Otomasi",
+    status: "Selesai",
     featured: true,
-    period: "2024",
-    companyOrContext: "Human Capital Process Optimization",
+    period: "2025",
+    companyOrContext: "Optimasi Proses Human Capital",
     thumbnailTheme: "cv-screening",
     shortDescription:
-      "A digital filtering system designed to parse, evaluate, and shortlist candidate CVs based on role qualifications, education, and experience criteria.",
+      "Sistem penyaringan digital untuk memetakan, mengevaluasi, dan menyeleksi CV kandidat berdasarkan kesesuaian kualifikasi, latar belakang pendidikan, dan pengalaman kerja.",
     fullDescription:
-      "Built to accelerate early-stage candidate screening, this system extracts key qualification attributes from incoming resumes and evaluates applicants against structured job requirements, enabling recruiters to focus quickly on high-fit talent.",
+      "Dibangun untuk mempercepat penyaringan awal pelamar, sistem ini mengekstrak atribut kualifikasi penting dari CV yang masuk serta mencocokkannya dengan kriteria lowongan agar tim rekrutmen dapat lebih cepat memprioritaskan kandidat terbaik.",
     problemStatement:
-      "Manual review of high-volume CV submissions led to screening fatigue, inconsistent evaluation rubrics, and bottlenecks when shortlisting qualified applicants.",
+      "Peninjauan manual terhadap jumlah CV yang banyak menimbulkan kelelahan saat screening, penilaian yang tidak seragam, dan hambatan waktu dalam menyusun daftar kandidat pendek.",
     solutionOverview:
-      "Created a rule-based qualification parser and candidate filtering dashboard that categorizes resumes by skills, education background, and relevant experience criteria.",
+      "Membuat parser kualifikasi berbasis aturan dan dashboard penyaringan kandidat yang mengelompokkan resume berdasarkan keahlian, tingkat pendidikan, serta masa pengalaman yang relevan.",
     keyFeatures: [
-      "Automated extraction and structuring of applicant qualification metadata",
-      "Multi-criteria filtering by education level, experience years, and core skills",
-      "Structured qualification matching checklist for faster HR shortlisting",
-      "Clean side-by-side applicant comparison table",
+      "Ekstraksi dan penataan otomatis metadata kualifikasi pelamar",
+      "Penyaringan multi-kriteria berdasarkan pendidikan, lama pengalaman, dan keahlian utama",
+      "Daftar periksa pencocokan kualifikasi untuk mempercepat penyusunan shortlist HR",
+      "Tabel perbandingan kandidat berdampingan yang ringkas dan mudah ditinjau",
     ],
     techStack: {
       frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -156,27 +156,27 @@ export const PROJECTS: Project[] = [
     id: "digital-invitation-aqiqah-sabian",
     slug: "digital-invitation-aqiqah-sabian",
     title: "Digital Invitation – Aqiqah Sabian",
-    subtitle: "Interactive Mobile-First Digital Event Invitation",
-    category: "Web Experience",
+    subtitle: "Undangan Digital Acara Interaktif Berbasis Web Mobile-First",
+    category: "Pengalaman Web",
     status: "Live",
     featured: true,
-    period: "2024",
-    companyOrContext: "Event Web Design & Development",
+    period: "2026",
+    companyOrContext: "Desain & Pengembangan Web Acara",
     previewImage: "/images/aqiqah-sabian-landing.png",
     thumbnailTheme: "aqiqah-sabian",
     shortDescription:
-      "An interactive, mobile-optimized digital Aqiqah invitation (undangan-sabian-aqiqah.vercel.app) with animated cover, countdown timer, Google Maps guide, and personalized guest names.",
+      "Website undangan digital Aqiqah yang responsif dan interaktif (undangan-sabian-aqiqah.vercel.app) lengkap dengan sampul beranimasi, hitung mundur waktu acara, peta Google Maps, dan sapaan nama tamu.",
     fullDescription:
-      "A bespoke digital event invitation crafted for Tasyakuran Aqiqah Sabian Khabumi Adhinawa. Engineered with cosmic parallax visuals, custom dark/light adaptive theming, live event countdown, instant map navigation, and WhatsApp sharing.",
+      "Undangan acara digital khusus untuk Tasyakuran Aqiqah Sabian Khabumi Adhinawa. Dirancang dengan visual langit & planet bertema antariksa, dukungan tema gelap/terang otomatis, hitung mundur real time, navigasi peta instan, dan tombol berbagi ke WhatsApp.",
     problemStatement:
-      "Traditional printed invitations are static, costly to distribute across distant relatives, and cannot provide dynamic guest personalization or one-tap map & calendar actions.",
+      "Undangan cetak konvensional bersifat statis, mahal untuk dibagikan kepada kerabat jauh, serta tidak mendukung personalisasi nama tamu maupun navigasi peta satu klik.",
     solutionOverview:
-      "Designed and built a fast, lightweight mobile-first digital invitation web app with floating sky & planet animations, personalized URL guest greetings, Google Maps/Calendar integration, and WhatsApp share actions.",
+      "Merancang dan membangun web app undangan digital yang ringan dan mobile-first dengan animasi langit mengambang, pembacaan nama tamu melalui parameter URL, integrasi Google Maps/Calendar, dan fitur bagikan WhatsApp.",
     keyFeatures: [
-      "Personalized guest greeting name parsing directly via URL hash",
-      "Animated cosmic space cover with interactive 'Buka Undangan' entrance reveal",
-      "Live countdown timer, schedule card, Google Maps & Google Calendar integration",
-      "One-tap WhatsApp invitation sharing and adaptive light/dark theme support",
+      "Personalisasi nama tamu undangan langsung melalui parameter hash URL",
+      "Sampul antariksa beranimasi dengan tombol interaktif 'Buka Undangan'",
+      "Hitung mundur waktu acara, kartu detail jadwal, integrasi Google Maps & Google Calendar",
+      "Tombol bagikan via WhatsApp satu klik dan dukungan mode terang/gelap adaptif",
     ],
     techStack: {
       frontend: ["HTML5", "CSS3 Animations", "JavaScript (Vanilla)", "Google Fonts"],

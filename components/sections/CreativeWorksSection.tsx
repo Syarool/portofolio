@@ -59,7 +59,7 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
             </div>
             <div className="space-y-1.5 font-mono">
               <div className="text-xs font-semibold" style={{ color: accent }}>
-                SAFETY FIRST
+                UTAMAKAN K3
               </div>
               <div className="h-1.5 w-24 rounded bg-white/25" />
               <div className="h-1.5 w-16 rounded bg-white/15" />
@@ -77,10 +77,10 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
             </div>
             <div>
               <div className="text-sm font-semibold" style={{ color: fg }}>
-                Brand System
+                Sistem Brand
               </div>
               <div className="text-[11px] font-mono" style={{ color: accent }}>
-                Guidelines
+                Panduan Visual
               </div>
             </div>
           </div>
@@ -111,10 +111,10 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
           >
             <Sparkles className="h-4 w-4 mx-auto" style={{ color: accent }} />
             <div className="text-xs font-semibold" style={{ color: fg }}>
-              Event Visual Suite
+              Visual Acara
             </div>
             <div className="text-[10px] font-mono opacity-80" style={{ color: accent }}>
-              Digital &amp; Print Assets
+              Aset Digital &amp; Cetak
             </div>
           </div>
         )}
@@ -133,7 +133,7 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
         </div>
         <span className="inline-flex items-center gap-1 text-zinc-400 group-hover:text-[#D89A5B] transition-colors">
           <Maximize2 className="h-3 w-3" />
-          Preview
+          Pratinjau
         </span>
       </div>
     </div>
@@ -141,11 +141,11 @@ function CreativeArtworkThumbnail({ item }: { item: CreativeWorkItem }) {
 }
 
 export default function CreativeWorksSection() {
-  const [activeCategory, setActiveCategory] = useState<CreativeCategory>("All");
+  const [activeCategory, setActiveCategory] = useState<CreativeCategory>("Semua");
   const [selectedWork, setSelectedWork] = useState<CreativeWorkItem | null>(null);
 
   const filteredWorks =
-    activeCategory === "All"
+    activeCategory === "Semua"
       ? CREATIVE_WORKS
       : CREATIVE_WORKS.filter((item) => item.category === activeCategory);
 
@@ -159,14 +159,14 @@ export default function CreativeWorksSection() {
           <RevealOnScroll direction="up">
             <div className="max-w-2xl space-y-2">
               <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-                05 · Creative Works
+                05 · Karya Kreatif
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Visual &amp; Brand Design
+                Desain Visual &amp; Brand
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Selected visual communication across recruitment campaigns,
-                safety awareness posters, corporate branding, and event design.
+                Karya komunikasi visual meliputi kampanye rekrutmen, poster
+                keselamatan kerja, identitas korporat, dan desain acara.
               </p>
             </div>
           </RevealOnScroll>
@@ -189,7 +189,7 @@ export default function CreativeWorksSection() {
           </div>
         </div>
 
-        {/* Gallery Grid */}
+        {/* Galeri Karya */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredWorks.map((item) => (
@@ -237,7 +237,7 @@ export default function CreativeWorksSection() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Modal Pratinjau */}
       <AnimatePresence>
         {selectedWork && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -258,7 +258,7 @@ export default function CreativeWorksSection() {
                 type="button"
                 onClick={() => setSelectedWork(null)}
                 className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0B0C10] text-zinc-300 hover:text-white cursor-pointer"
-                aria-label="Close creative preview"
+                aria-label="Tutup pratinjau karya"
               >
                 <X className="h-4 w-4" />
               </button>

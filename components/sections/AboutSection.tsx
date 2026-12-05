@@ -8,23 +8,23 @@ import { Code2, Database, Layers, Layout, RefreshCw } from "lucide-react";
 const PILLARS = [
   {
     icon: Layers,
-    title: "Business Systems",
-    text: "Digitizing recruitment, onboarding, and employee workflows.",
+    title: "Sistem Bisnis",
+    text: "Digitalisasi proses rekrutmen, onboarding, dan alur kerja karyawan.",
   },
   {
     icon: Code2,
-    title: "Web Engineering",
-    text: "Full-stack web applications with Next.js, React, and TypeScript.",
+    title: "Pengembangan Web",
+    text: "Aplikasi web full-stack menggunakan Next.js, React, dan TypeScript.",
   },
   {
     icon: Database,
-    title: "Database Design",
-    text: "Structured relational schemas across PostgreSQL and SQLite.",
+    title: "Desain Basis Data",
+    text: "Perancangan skema relasional terstruktur pada PostgreSQL dan SQLite.",
   },
   {
     icon: Layout,
-    title: "UI/UX Craft",
-    text: "Clear, user-centered interfaces tailored for daily productivity.",
+    title: "Desain UI/UX",
+    text: "Antarmuka yang jelas dan berfokus pada kemudahan penggunaan sehari-hari.",
   },
 ];
 
@@ -40,16 +40,16 @@ export default function AboutSection() {
         <RevealOnScroll direction="up">
           <div className="space-y-2 max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-              01 · About Me
+              01 · Tentang Saya
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Profile &amp; Background
+              Profil &amp; Latar Belakang
             </h2>
           </div>
         </RevealOnScroll>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Portrait Card */}
+          {/* Foto Profil */}
           <div className="lg:col-span-4">
             <div className="surface-card p-3 max-w-sm">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#181920]">
@@ -68,7 +68,7 @@ export default function AboutSection() {
                   type="button"
                   onClick={() => setAltPhoto((prev) => !prev)}
                   className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#0B0C10]/75 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-zinc-200 hover:border-[#D89A5B] hover:text-[#D89A5B] transition-colors cursor-pointer"
-                  title="Switch photo"
+                  title="Ganti foto"
                 >
                   <RefreshCw className="h-3 w-3" />
                   <span>{altPhoto ? "2 / 2" : "1 / 2"}</span>
@@ -77,24 +77,25 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Narrative & 4 Disciplines */}
+          {/* Narasi & 4 Pilar Keahlian */}
           <div className="lg:col-span-8 space-y-6">
             <div className="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
               <p>
-                I am{" "}
+                Saya adalah{" "}
                 <span className="font-semibold text-white">
                   Syahrul Ramadhana
                 </span>
-                , a Developer and IT Enthusiast focused on building reliable
-                digital products that connect business logic, clean database
-                architecture, and practical user experiences.
+                , seorang Developer and IT Enthusiast yang berfokus membangun
+                produk digital yang menghubungkan logika bisnis, arsitektur
+                basis data yang rapi, dan pengalaman pengguna yang praktis.
               </p>
               <p className="text-zinc-400">
-                During my Business System Development internship at{" "}
+                Melalui pengalaman sebagai Business System Development di{" "}
                 <span className="text-[#D89A5B] font-medium">
-                  PT. Apex Mitra Prima (Maganghub)
+                  PT. Apex Mitra Prima (Program Maganghub)
                 </span>
-                , I helped build and refine internal operational systems—including{" "}
+                , saya turut merancang dan membangun sistem operasional internal—mulai
+                dari{" "}
                 <a
                   href="https://kawanapex.site"
                   target="_blank"
@@ -103,8 +104,8 @@ export default function AboutSection() {
                 >
                   Kawan Apex Open Hiring (kawanapex.site)
                 </a>
-                , Employee Onboarding, and SatuPintu Kawan Apex—streamlining
-                hiring workflows, database records, and UI/UX usability.
+                , Employee Onboarding, hingga SatuPintu Kawan Apex—guna mempercepat
+                alur rekrutmen, pengelolaan data, dan kenyamanan UI/UX pengguna.
               </p>
             </div>
 

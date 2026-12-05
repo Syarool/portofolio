@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Syahrul Ramadhana — Developer and IT Enthusiast",
   description:
-    "Personal portfolio of Syahrul Ramadhana — Developer and IT Enthusiast experienced in building business systems (Kawan Apex, SatuPintu) and modern web applications.",
+    "Portofolio pribadi Syahrul Ramadhana — Developer and IT Enthusiast yang berpengalaman membangun sistem bisnis internal (Kawan Apex, SatuPintu) dan aplikasi web modern.",
   keywords: [
     "Syahrul Ramadhana",
     "Developer and IT Enthusiast",
@@ -32,7 +32,6 @@ export const metadata: Metadata = {
     "Maganghub",
     "Kawan Apex",
     "kawanapex.site",
-    "SatuPintu Kawan Apex",
     "Next.js",
     "TypeScript",
     "Tailwind CSS",
@@ -42,18 +41,18 @@ export const metadata: Metadata = {
   creator: "Syahrul Ramadhana",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "id_ID",
     url: "https://syahrulramadhana-portfolio.vercel.app",
     title: "Syahrul Ramadhana — Developer and IT Enthusiast",
     description:
-      "Developer and IT Enthusiast · Business System Developer at PT. Apex Mitra Prima (Maganghub).",
-    siteName: "Syahrul Ramadhana Portfolio",
+      "Developer and IT Enthusiast · Business System Developer di PT. Apex Mitra Prima (Maganghub).",
+    siteName: "Portofolio Syahrul Ramadhana",
   },
   twitter: {
     card: "summary_large_image",
     title: "Syahrul Ramadhana — Developer and IT Enthusiast",
     description:
-      "Developer and IT Enthusiast — building business systems and modern web experiences.",
+      "Developer and IT Enthusiast — membangun sistem bisnis dan aplikasi web modern.",
   },
 };
 
@@ -64,7 +63,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`dark scroll-smooth ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#0B0C10] text-[#F4F4F5] font-sans antialiased selection:bg-[#D89A5B]/30 selection:text-[#F4F4F5]">

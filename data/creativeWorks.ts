@@ -1,15 +1,15 @@
 export type CreativeCategory =
-  | "All"
-  | "Poster Design"
-  | "Recruitment Campaign"
-  | "Safety Awareness"
+  | "Semua"
+  | "Desain Poster"
+  | "Kampanye Rekrutmen"
+  | "Keselamatan Kerja"
   | "Corporate Branding"
-  | "Event Design";
+  | "Desain Event";
 
 export interface CreativeWorkItem {
   id: string;
   title: string;
-  category: Exclude<CreativeCategory, "All">;
+  category: Exclude<CreativeCategory, "Semua">;
   year: string;
   description: string;
   context: string;
@@ -19,72 +19,72 @@ export interface CreativeWorkItem {
 }
 
 export const CREATIVE_CATEGORIES: CreativeCategory[] = [
-  "All",
-  "Poster Design",
-  "Recruitment Campaign",
-  "Safety Awareness",
+  "Semua",
+  "Desain Poster",
+  "Kampanye Rekrutmen",
+  "Keselamatan Kerja",
   "Corporate Branding",
-  "Event Design",
+  "Desain Event",
 ];
 
 export const CREATIVE_WORKS: CreativeWorkItem[] = [
   {
     id: "cw-recruitment-campaign",
-    title: "Kawan Apex — Open Hiring Visual Series",
-    category: "Recruitment Campaign",
-    year: "2024",
-    context: "PT. Apex Mitra Prima Recruitment Drive",
+    title: "Kawan Apex — Seri Visual Open Hiring",
+    category: "Kampanye Rekrutmen",
+    year: "2026",
+    context: "Kampanye Rekrutmen PT. Apex Mitra Prima",
     description:
-      "Series of crisp recruitment visual announcements and role highlight cards designed to attract candidates clearly while reflecting modern corporate identity.",
-    tools: ["Figma", "Visual Hierarchy", "Typography"],
+      "Rangkaian visual pengumuman lowongan kerja dan kartu highlight posisi yang dirancang agar mudah dipahami kandidat sekaligus mencerminkan identitas korporat modern.",
+    tools: ["Figma", "Hierarki Visual", "Tipografi"],
     palette: ["#10100F", "#D89A5B", "#F5F1E8"],
     motif: "recruitment",
   },
   {
     id: "cw-safety-awareness",
-    title: "Workplace HSE & Safety Awareness Posters",
-    category: "Safety Awareness",
-    year: "2024",
-    context: "Operational Safety Communication",
+    title: "Poster Keselamatan Kerja & Edukasi K3 (HSE)",
+    category: "Keselamatan Kerja",
+    year: "2026",
+    context: "Komunikasi Keselamatan Operasional",
     description:
-      "High-contrast safety awareness signage and digital bulletin posters built for rapid readability, hazard awareness, and daily operational compliance.",
-    tools: ["Figma", "Iconography", "Grid Systems"],
+      "Desain poster pengingat K3 dan papan informasi digital berkontras tinggi yang dibuat untuk keterbacaan cepat, kesadaran potensi bahaya, dan kepatuhan keselamatan harian.",
+    tools: ["Figma", "Ikonografi", "Sistem Grid"],
     palette: ["#161513", "#F59E0B", "#EF4444"],
     motif: "safety",
   },
   {
     id: "cw-corporate-branding",
-    title: "Internal System & Corporate Brand Kit",
+    title: "Kit Identitas Visual & Sistem Internal Perusahaan",
     category: "Corporate Branding",
-    year: "2024",
-    context: "PT. Apex Mitra Prima Digital Ecosystem",
+    year: "2026",
+    context: "Ekosistem Digital PT. Apex Mitra Prima",
     description:
-      "Cohesive visual language, badge iconography, color tokens, and UI presentation templates unifying Kawan Apex and SatuPintu internal portals.",
-    tools: ["Figma", "Design Tokens", "Brand Identity"],
+      "Bahasa visual terpadu, ikonografi badge, palet warna antarmuka, dan templat presentasi UI yang menyelaraskan tampilan portal internal Kawan Apex dan SatuPintu.",
+    tools: ["Figma", "Design Tokens", "Identitas Brand"],
     palette: ["#141418", "#7CE0D3", "#F5F1E8"],
     motif: "branding",
   },
   {
     id: "cw-poster-design",
-    title: "Editorial & Technology Showcase Posters",
-    category: "Poster Design",
-    year: "2024 - 2025",
-    context: "Visual Exploration & Typography Lab",
+    title: "Poster Eksplorasi Editorial & Teknologi",
+    category: "Desain Poster",
+    year: "2025 - 2026",
+    context: "Eksplorasi Visual & Tata Letak",
     description:
-      "Experimental graphic posters exploring modular Swiss grids, retro pixel typography, and atmospheric dark-mode contrast.",
-    tools: ["Figma", "Pixel Typography", "Layout Grid"],
+      "Poster grafis eksperimental yang memadukan sistem grid modular modern, tipografi tegas, dan kontras mode gelap yang atmosferik.",
+    tools: ["Figma", "Tipografi", "Layout Grid"],
     palette: ["#0F0D18", "#A78BFA", "#F5F1E8"],
     motif: "poster",
   },
   {
     id: "cw-event-design",
-    title: "Event Key Visuals & Digital Invitation Suite",
-    category: "Event Design",
-    year: "2024",
-    context: "Community & Milestone Celebrations",
+    title: "Visual Utama Acara & Rangkaian Undangan Digital",
+    category: "Desain Event",
+    year: "2026",
+    context: "Acara Komunitas & Momen Spesial",
     description:
-      "Custom digital banners, social invitation cards, and event visual identities including celebratory stationery for Aqiqah Sabian.",
-    tools: ["Figma", "Illustration", "Motion Layout"],
+      "Banner digital khusus, kartu undangan interaktif, dan identitas visual acara termasuk materi visual perayaan untuk Tasyakuran Aqiqah Sabian.",
+    tools: ["Figma", "Ilustrasi", "Layout Web"],
     palette: ["#101816", "#6EE7B7", "#F5F1E8"],
     motif: "event",
   },

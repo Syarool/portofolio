@@ -19,7 +19,7 @@ export default function ExperienceSection() {
         <RevealOnScroll direction="up">
           <div className="space-y-2 max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-              03 · Experience
+              03 · Pengalaman
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
               {EXPERIENCE_HEADLINE}
@@ -30,12 +30,12 @@ export default function ExperienceSection() {
           </div>
         </RevealOnScroll>
 
-        {/* Clean Resume-Style Experience List */}
+        {/* Daftar Pengalaman Kerja */}
         <div className="mt-10 space-y-6">
           {EXPERIENCES.map((exp) => (
             <RevealOnScroll key={exp.id} direction="up">
               <div className="surface-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-                {/* Left Metadata */}
+                {/* Metadata Kiri */}
                 <div className="lg:col-span-4 space-y-2.5">
                   <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#D89A5B]">
                     <Calendar className="h-3.5 w-3.5" />
@@ -64,7 +64,7 @@ export default function ExperienceSection() {
                   </div>
                 </div>
 
-                {/* Right Contributions & Skills */}
+                {/* Kontribusi & Keahlian Kanan */}
                 <div className="lg:col-span-8 space-y-4">
                   <p className="text-sm text-zinc-300 leading-relaxed">
                     {exp.summary}

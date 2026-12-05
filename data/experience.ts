@@ -12,40 +12,40 @@ export interface ExperienceItem {
   isCurrent: boolean;
 }
 
-export const EXPERIENCE_HEADLINE = "Experience & Impact.";
+export const EXPERIENCE_HEADLINE = "Pengalaman & Dampak.";
 export const EXPERIENCE_SUBTITLE =
-  "Hands-on experience bridging operational business needs and software engineering to modernize internal workflows.";
+  "Pengalaman langsung menjembatani kebutuhan operasional bisnis dan rekayasa perangkat lunak untuk memodernisasi alur kerja internal.";
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "apex-maganghub",
-    year: "2026 - Present",
+    year: "2026 - Sekarang",
     role: "Business System Development",
     company: "PT. Apex Mitra Prima",
     program: "Maganghub",
     location: "Indonesia",
     summary:
-      "Contributed to enterprise business system development through the Maganghub program, focusing on digitizing human capital workflows, developing recruitment and onboarding platforms, monitoring internal systems, and elevating UI/UX usability.",
+      "Berkontribusi dalam pengembangan sistem bisnis perusahaan melalui program Maganghub, berfokus pada digitalisasi alur kerja SDM, pengembangan platform rekrutmen dan onboarding, pemantauan sistem internal, serta peningkatan usability UI/UX.",
     focusAreas: [
-      "Open Hiring System (Kawan Apex)",
-      "Employee Onboarding System",
-      "System Monitoring & Management (SatuPintu)",
-      "UI/UX Optimization",
-      "Business Process Digitalization",
+      "Sistem Open Hiring (Kawan Apex)",
+      "Sistem Onboarding Karyawan",
+      "Pemantauan & Manajemen Sistem (SatuPintu)",
+      "Optimasi UI/UX",
+      "Digitalisasi Proses Bisnis",
     ],
     keyContributions: [
-      "Developed Kawan Apex Open Hiring & Recruitment System to replace scattered manual spreadsheets with an integrated multi-stage candidate pipeline.",
-      "Built the Kawan Apex Employee Onboarding System, digitizing document submission, compliance checklists, and pre-day-one readiness.",
-      "Contributed to SatuPintu Kawan Apex for centralized employee management, operational tracking, and system monitoring.",
-      "Optimized internal dashboard UI/UX layouts to streamline daily HR and departmental review tasks.",
-      "Analyzed manual administrative workflows and drove end-to-end business process digitalization across hiring and onboarding.",
+      "Mengembangkan Kawan Apex Open Hiring & Recruitment System untuk menggantikan pencatatan spreadsheet manual dengan pipeline kandidat bertahap yang terintegrasi.",
+      "Membangun Kawan Apex Employee Onboarding System untuk mendigitalisasi pengumpulan dokumen, daftar periksa kepatuhan, dan kesiapan karyawan baru sebelum hari pertama.",
+      "Berkontribusi pada SatuPintu Kawan Apex untuk pengelolaan data karyawan terpusat, pelacakan operasional, dan pemantauan sistem internal.",
+      "Mengoptimalkan tata letak UI/UX dashboard internal agar pekerjaan harian tim HR dan peninjau departemen menjadi lebih efisien.",
+      "Menganalisis proses administrasi manual serta mendorong digitalisasi proses bisnis secara menyeluruh mulai dari tahap rekrutmen hingga onboarding.",
     ],
     skills: [
-      "Open Hiring System",
+      "Sistem Open Hiring",
       "Employee Onboarding",
-      "System Monitoring",
-      "UI/UX Optimization",
-      "Process Digitalization",
+      "Pemantauan Sistem",
+      "Optimasi UI/UX",
+      "Digitalisasi Proses",
       "React & TypeScript",
       "Node.js & Express",
       "SQLite & Knex.js",
@@ -54,31 +54,31 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: "independent-web-dev",
-    year: "2023 - Present",
+    year: "2023 - Sekarang",
     role: "Business System & Web Developer",
-    company: "Independent Projects & Creative Practice",
+    company: "Proyek Independen & Praktik Kreatif",
     location: "Remote / Indonesia",
     summary:
-      "Designing and engineering modern web applications, screening utilities, digital event invitations, and visual communication assets using Next.js, TypeScript, Tailwind CSS, and Framer Motion.",
+      "Merancang dan membangun aplikasi web modern, sistem penyaringan kandidat, undangan digital acara, serta aset komunikasi visual menggunakan Next.js, TypeScript, dan Tailwind CSS.",
     focusAreas: [
-      "Full-Stack Web Apps",
-      "CV Filtering Systems",
-      "Interactive Digital Invitations",
-      "Visual & Brand Design",
+      "Aplikasi Web Full-Stack",
+      "Sistem Penyaringan CV",
+      "Undangan Digital Interaktif",
+      "Desain Visual & Brand",
     ],
     keyContributions: [
-      "Architected responsive web applications utilizing Next.js App Router, TypeScript, and Framer Motion.",
-      "Built the CV Screening & Candidate Filtering System concept to standardize qualification benchmarking.",
-      "Created Digital Invitation – Aqiqah Sabian with interactive mobile-first storytelling and guest engagement features.",
-      "Produced visual communication deliverables spanning recruitment campaigns, corporate branding, posters, and safety awareness visuals.",
+      "Merancang aplikasi web responsif menggunakan Next.js App Router, TypeScript, dan animasi antarmuka modern.",
+      "Mengembangkan konsep CV Screening & Candidate Filtering System untuk menstandarkan penyaringan kualifikasi pelamar.",
+      "Membuat Digital Invitation – Aqiqah Sabian dengan tampilan interaktif mobile-first dan personalisasi nama tamu.",
+      "Menghasilkan materi komunikasi visual mencakup kampanye rekrutmen, corporate branding, poster, dan visual edukasi keselamatan kerja.",
     ],
     skills: [
       "Next.js App Router",
       "TypeScript",
       "Tailwind CSS",
-      "Framer Motion",
+      "HTML5 & CSS3",
       "PostgreSQL & Prisma",
-      "UI/UX & Graphic Design",
+      "UI/UX & Desain Grafis",
     ],
     isCurrent: true,
   },

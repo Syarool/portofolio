@@ -11,7 +11,7 @@ export default function HeroSection() {
       id="home"
       className="relative w-full overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/[0.06]"
     >
-      {/* Subtle Top Ambient Glow */}
+      {/* Pencahayaan lembut atas */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[420px] w-[760px] rounded-full bg-[#D89A5B]/[0.07] blur-[140px]"
@@ -19,7 +19,7 @@ export default function HeroSection() {
 
       <div className="mx-auto max-w-6xl px-6 sm:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Name, Title & Key Highlights */}
+          {/* Kolom Kiri: Nama, Peran & Ringkasan */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export default function HeroSection() {
               </span>
             </div>
 
-            {/* Highlighted Full Name & Shortened Title */}
+            {/* Nama Lengkap & Judul */}
             <div className="space-y-3">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
                 Syahrul{" "}
@@ -48,29 +48,32 @@ export default function HeroSection() {
               </p>
             </div>
 
-            {/* Concise Profile Summary */}
+            {/* Ringkasan Profil */}
             <p className="text-base text-zinc-400 leading-relaxed max-w-xl">
-              Experienced in building internal business systems, relational databases,
-              and modern web applications—including the{" "}
+              Berpengalaman membangun sistem bisnis internal, basis data
+              relasional, dan aplikasi web modern—termasuk ekosistem{" "}
               <a
                 href="https://kawanapex.site"
                 target="_blank"
                 rel="noreferrer"
                 className="text-zinc-200 underline decoration-[#D89A5B]/60 underline-offset-4 hover:text-[#D89A5B] transition-colors"
               >
-                Kawan Apex Open Hiring
+                Kawan Apex Open Hiring &amp; Onboarding
               </a>{" "}
-              and employee management ecosystem for{" "}
-              <span className="text-zinc-200">PT. Apex Mitra Prima (Maganghub)</span>.
+              untuk{" "}
+              <span className="text-zinc-200">
+                PT. Apex Mitra Prima (Maganghub)
+              </span>
+              .
             </p>
 
-            {/* Primary Actions */}
+            {/* Tombol Aksi */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#D89A5B] px-5 py-3 text-sm font-semibold text-[#0B0C10] hover:bg-[#E5AA6D] transition-colors"
               >
-                <span>View Projects</span>
+                <span>Lihat Proyek</span>
                 <ArrowDown className="h-4 w-4" />
               </a>
 
@@ -80,7 +83,7 @@ export default function HeroSection() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white hover:border-[#D89A5B]/60 hover:text-[#D89A5B] transition-colors"
               >
-                <span>Visit kawanapex.site</span>
+                <span>Buka kawanapex.site</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
 
@@ -88,15 +91,15 @@ export default function HeroSection() {
                 href="#contact"
                 className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
               >
-                <span>Contact Me</span>
+                <span>Hubungi Saya</span>
               </a>
             </div>
 
-            {/* Scannable Key Profile Metrics */}
+            {/* Ringkasan 3 Poin */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/[0.08]">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">
-                  Experience
+                  Pengalaman
                 </span>
                 <span className="text-sm font-medium text-zinc-200 mt-0.5 block">
                   PT. Apex Mitra Prima
@@ -104,7 +107,7 @@ export default function HeroSection() {
               </div>
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">
-                  Live Production
+                  Sistem Aktif
                 </span>
                 <a
                   href="https://kawanapex.site"
@@ -118,7 +121,7 @@ export default function HeroSection() {
               </div>
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">
-                  Core Stack
+                  Teknologi Utama
                 </span>
                 <span className="text-sm font-medium text-zinc-200 mt-0.5 block">
                   Next.js · React · Node · SQL
@@ -127,7 +130,7 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Clean Profile Card */}
+          {/* Kolom Kanan: Foto Profil */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -153,7 +156,7 @@ export default function HeroSection() {
                     </div>
                   </div>
                   <span className="rounded-full bg-[#7CE0D3]/15 border border-[#7CE0D3]/40 px-2.5 py-0.5 font-mono text-[10px] text-[#7CE0D3]">
-                    Available
+                    Tersedia
                   </span>
                 </div>
               </div>

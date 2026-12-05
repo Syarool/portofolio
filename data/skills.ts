@@ -10,74 +10,74 @@ export interface SkillCategory {
   }[];
 }
 
-export const SKILLS_HEADLINE = "Capabilities & Tech Stack.";
+export const SKILLS_HEADLINE = "Keahlian & Teknologi.";
 export const SKILLS_SUBTITLE =
-  "A structured blend of full-stack engineering, relational database modeling, human-centered UI/UX, and modern development workflows.";
+  "Perpaduan terstruktur antara pengembangan full-stack, pemodelan basis data relasional, perancangan UI/UX yang berfokus pada pengguna, dan alur kerja pengembangan modern.";
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "frontend",
     code: "01",
     title: "Frontend Development",
-    summary: "Building responsive, interactive, and type-safe web interfaces.",
+    summary: "Membangun antarmuka web yang responsif, interaktif, dan type-safe.",
     items: [
-      { name: "Next.js", detail: "App Router, SSR/SSG, Server & Client Components", level: "Core" },
-      { name: "React", detail: "Reusable component systems & modern hooks", level: "Advanced" },
-      { name: "TypeScript", detail: "End-to-end type safety & clean interfaces", level: "Advanced" },
-      { name: "Tailwind CSS", detail: "Utility-first design tokens & responsive grids", level: "Advanced" },
-      { name: "Framer Motion", detail: "Scroll parallax, spring physics & micro-interactions", level: "Proficient" },
-      { name: "JavaScript (ES6+)", detail: "Async DOM logic, browser APIs & state handling", level: "Advanced" },
+      { name: "Next.js", detail: "App Router, SSR/SSG, Server & Client Components", level: "Inti" },
+      { name: "React", detail: "Sistem komponen modular & modern hooks", level: "Mahir" },
+      { name: "TypeScript", detail: "Keamanan tipe end-to-end & struktur kode bersih", level: "Mahir" },
+      { name: "Tailwind CSS", detail: "Utilitas desain konsisten & layout responsif", level: "Mahir" },
+      { name: "Framer Motion", detail: "Animasi transisi, parallax & mikro-interaksi", level: "Terampil" },
+      { name: "JavaScript (ES6+)", detail: "Manipulasi DOM asinkron, browser API & manajemen state", level: "Mahir" },
     ],
   },
   {
     id: "backend",
     code: "02",
     title: "Backend Development",
-    summary: "Designing reliable APIs, authentication flows, and server business logic.",
+    summary: "Merancang API yang andal, alur autentikasi, dan logika bisnis server.",
     items: [
-      { name: "Node.js", detail: "Server-side JavaScript runtime & REST services", level: "Proficient" },
-      { name: "Express.js", detail: "Modular API routing, middleware & validation", level: "Proficient" },
-      { name: "Next.js API / Actions", detail: "Integrated full-stack endpoints & server handlers", level: "Proficient" },
-      { name: "REST API Architecture", detail: "Structured contracts, error handling & CRUD flows", level: "Proficient" },
-      { name: "Auth & RBAC", detail: "Role-based access permissions for HR & admins", level: "Applied" },
+      { name: "Node.js", detail: "Runtime JavaScript sisi server & layanan REST", level: "Terampil" },
+      { name: "Express.js", detail: "Routing API modular, middleware & validasi input", level: "Terampil" },
+      { name: "Next.js API / Actions", detail: "Endpoint full-stack terintegrasi & server handlers", level: "Terampil" },
+      { name: "Arsitektur REST API", detail: "Kontrak endpoint terstruktur, penanganan error & alur CRUD", level: "Terampil" },
+      { name: "Autentikasi & RBAC", detail: "Hak akses berbasis peran untuk HR & admin", level: "Terapan" },
     ],
   },
   {
     id: "database",
     code: "03",
-    title: "Database Management",
-    summary: "Structuring normalized schemas, migrations, and dependable data pipelines.",
+    title: "Manajemen Basis Data",
+    summary: "Menyusun skema relasional terstruktur, migrasi, dan alur data yang konsisten.",
     items: [
-      { name: "PostgreSQL", detail: "Relational modeling, constraints & structured queries", level: "Proficient" },
-      { name: "SQLite", detail: "Lightweight relational storage for internal tools", level: "Proficient" },
-      { name: "Knex.js", detail: "SQL query builder, schema migrations & seeding", level: "Proficient" },
-      { name: "Prisma ORM", detail: "Type-safe database modeling & client queries", level: "Proficient" },
-      { name: "SQL", detail: "Joins, indexing, filtering & reporting queries", level: "Proficient" },
+      { name: "PostgreSQL", detail: "Pemodelan relasional, constraint & kueri terstruktur", level: "Terampil" },
+      { name: "SQLite", detail: "Penyimpanan relasional ringan untuk sistem internal", level: "Terampil" },
+      { name: "Knex.js", detail: "SQL query builder, migrasi skema & seeding data", level: "Terampil" },
+      { name: "Prisma ORM", detail: "Pemodelan basis data type-safe & kueri klien", level: "Terampil" },
+      { name: "SQL", detail: "Join tabel, indexing, filtering & kueri pelaporan", level: "Terampil" },
     ],
   },
   {
     id: "ui-ux",
     code: "04",
-    title: "UI/UX Design",
-    summary: "Translating complex operational processes into clear, engaging user journeys.",
+    title: "Desain UI/UX",
+    summary: "Menerjemahkan proses operasional yang kompleks menjadi alur pengguna yang jelas.",
     items: [
-      { name: "Figma", detail: "Wireframing, component libraries & visual prototypes", level: "Advanced" },
-      { name: "System UI Optimization", detail: "Improving usability of internal enterprise dashboards", level: "Applied" },
-      { name: "Visual Design & Branding", detail: "Posters, campaigns, corporate visual assets", level: "Proficient" },
-      { name: "User Flow Mapping", detail: "Simplifying multi-step hiring and onboarding flows", level: "Applied" },
+      { name: "Figma", detail: "Wireframing, library komponen & prototipe visual", level: "Mahir" },
+      { name: "Optimasi UI Sistem", detail: "Meningkatkan kemudahan pakai dashboard operasional internal", level: "Terapan" },
+      { name: "Desain Visual & Branding", detail: "Poster, materi kampanye & aset visual perusahaan", level: "Terampil" },
+      { name: "Pemetaan Alur Pengguna", detail: "Menyederhanakan tahapan rekrutmen dan onboarding", level: "Terapan" },
     ],
   },
   {
     id: "tools",
     code: "05",
-    title: "Development Tools",
-    summary: "Everyday tooling for version control, debugging, bundling, and deployment.",
+    title: "Perangkat Pengembangan",
+    summary: "Perangkat kerja harian untuk kontrol versi, debugging, bundling, dan deployment.",
     items: [
-      { name: "Git & GitHub", detail: "Branching, clean commit history & repository management", level: "Proficient" },
-      { name: "VS Code", detail: "Primary TypeScript & Next.js development environment", level: "Daily" },
-      { name: "Vite", detail: "Fast frontend build tooling for React applications", level: "Proficient" },
-      { name: "Postman", detail: "API endpoint testing & payload verification", level: "Proficient" },
-      { name: "Vercel", detail: "Production builds, previews & cloud deployment", level: "Proficient" },
+      { name: "Git & GitHub", detail: "Branching, histori commit rapi & manajemen repositori", level: "Terampil" },
+      { name: "VS Code", detail: "Lingkungan pengembangan utama TypeScript & Next.js", level: "Harian" },
+      { name: "Vite", detail: "Build tooling frontend yang cepat untuk aplikasi React", level: "Terampil" },
+      { name: "Postman", detail: "Pengujian endpoint API & verifikasi payload", level: "Terampil" },
+      { name: "Vercel", detail: "Production build, preview otomatis & deployment cloud", level: "Terampil" },
     ],
   },
 ];

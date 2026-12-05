@@ -36,7 +36,7 @@ export default function TechStackSection() {
           <RevealOnScroll direction="up">
             <div className="max-w-2xl space-y-2">
               <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-                02 · Skills &amp; Stack
+                02 · Keahlian &amp; Teknologi
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 {SKILLS_HEADLINE}
@@ -57,7 +57,7 @@ export default function TechStackSection() {
                   : "border border-white/10 bg-[#121318] text-zinc-400 hover:text-white"
               }`}
             >
-              All ({SKILL_CATEGORIES.length})
+              Semua ({SKILL_CATEGORIES.length})
             </button>
             {SKILL_CATEGORIES.map((cat) => (
               <button
@@ -76,7 +76,7 @@ export default function TechStackSection() {
           </div>
         </div>
 
-        {/* Clean Category Grid */}
+        {/* Grid Kategori Keahlian */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleCategories.map((category) => {
             const Icon = CATEGORY_ICONS[category.id] || Cpu;
@@ -98,7 +98,7 @@ export default function TechStackSection() {
                     </div>
                   </div>
 
-                  {/* Clean Skill List */}
+                  {/* Daftar Keahlian */}
                   <ul className="divide-y divide-white/[0.06] pt-2">
                     {category.items.map((skill) => (
                       <li

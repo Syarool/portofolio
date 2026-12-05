@@ -65,14 +65,14 @@ export default function Footer() {
               className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 hover:border-[#D89A5B]/50 hover:text-white transition-colors cursor-pointer"
             >
               <ArrowUp className="h-3.5 w-3.5" />
-              <span>Top</span>
+              <span>Ke Atas</span>
             </button>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-          <div>© 2026 Syahrul Ramadhana. All Rights Reserved.</div>
-          <div>Built with Next.js, TypeScript &amp; Tailwind CSS</div>
+          <div>© 2026 Syahrul Ramadhana. Seluruh Hak Cipta Dilindungi.</div>
+          <div>Dibangun dengan Next.js, TypeScript &amp; Tailwind CSS</div>
         </div>
       </div>
     </footer>

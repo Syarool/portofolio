@@ -34,8 +34,8 @@ export default function ContactSection() {
 
     const subjectText = formState.subject
       ? formState.subject
-      : `Portfolio Inquiry from ${formState.name}`;
-    const bodyText = `Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`;
+      : `Pesan Portofolio dari ${formState.name}`;
+    const bodyText = `Nama: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`;
     const url = `mailto:${emailAddress}?subject=${encodeURIComponent(
       subjectText
     )}&body=${encodeURIComponent(bodyText)}`;
@@ -53,24 +53,24 @@ export default function ContactSection() {
         <RevealOnScroll direction="up">
           <div className="space-y-2 max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-              06 · Contact
+              06 · Kontak
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Get in Touch
+              Mari Terhubung
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Open to business system development opportunities, full-stack web
-              roles, and collaborative software projects.
+              Terbuka untuk peluang pengembangan sistem bisnis, posisi web
+              developer full-stack, maupun kolaborasi proyek digital.
             </p>
           </div>
         </RevealOnScroll>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Channels */}
+          {/* Kolom Kiri: Saluran Langsung */}
           <div className="lg:col-span-5 space-y-5">
             <div className="surface-card p-6 space-y-3">
               <span className="font-mono text-xs uppercase tracking-wider text-[#D89A5B] block">
-                Direct Email
+                Email Langsung
               </span>
               <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0B0C10] p-3">
                 <a
@@ -84,8 +84,8 @@ export default function ContactSection() {
                   type="button"
                   onClick={handleCopyEmail}
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#121318] text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                  aria-label="Copy email address"
-                  title="Copy email address"
+                  aria-label="Salin alamat email"
+                  title="Salin alamat email"
                 >
                   {copied ? (
                     <Check className="h-4 w-4 text-[#7CE0D3]" />
@@ -96,14 +96,14 @@ export default function ContactSection() {
               </div>
               {copied && (
                 <div className="text-xs text-[#7CE0D3] font-mono">
-                  Email copied to clipboard.
+                  Alamat email berhasil disalin.
                 </div>
               )}
             </div>
 
             <div className="surface-card p-6 space-y-3">
               <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 block">
-                Links &amp; Profiles
+                Tautan &amp; Profil
               </span>
 
               <div className="space-y-2.5 text-sm">
@@ -129,7 +129,7 @@ export default function ContactSection() {
                   <div className="flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-[#7CE0D3] ml-1" />
                     <span className="font-mono text-xs">
-                      kawanapex.site (Live Hiring System)
+                      kawanapex.site (Sistem Rekrutmen Live)
                     </span>
                   </div>
                   <ArrowUpRight className="h-4 w-4 text-zinc-400" />
@@ -141,7 +141,9 @@ export default function ContactSection() {
                     <span className="text-zinc-200 block">
                       LinkedIn · Syahrul Ramadhana
                     </span>
-                    <span className="text-zinc-500">Available upon email request</span>
+                    <span className="text-zinc-500">
+                      Tersedia melalui permintaan email
+                    </span>
                   </div>
                 </div>
 
@@ -163,15 +165,15 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Clean Email Composer */}
+          {/* Kolom Kanan: Form Kirim Pesan */}
           <div className="lg:col-span-7">
             <div className="surface-card p-6 sm:p-8">
               <div className="mb-5 pb-3 border-b border-white/[0.06] flex items-center justify-between">
                 <span className="text-sm font-semibold text-white">
-                  Send a Message
+                  Kirim Pesan
                 </span>
                 <span className="font-mono text-[11px] text-zinc-500">
-                  Opens email app
+                  Membuka aplikasi email
                 </span>
               </div>
 
@@ -182,7 +184,7 @@ export default function ContactSection() {
                       htmlFor="contact-name"
                       className="text-xs font-medium text-zinc-300 block"
                     >
-                      Name *
+                      Nama *
                     </label>
                     <input
                       id="contact-name"
@@ -190,7 +192,7 @@ export default function ContactSection() {
                       required
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      placeholder="Your name"
+                      placeholder="Nama Anda"
                       className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none"
                     />
                   </div>
@@ -208,7 +210,7 @@ export default function ContactSection() {
                       required
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      placeholder="you@example.com"
+                      placeholder="nama@email.com"
                       className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none"
                     />
                   </div>
@@ -219,14 +221,14 @@ export default function ContactSection() {
                     htmlFor="contact-subject"
                     className="text-xs font-medium text-zinc-300 block"
                   >
-                    Subject
+                    Subjek
                   </label>
                   <input
                     id="contact-subject"
                     type="text"
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                    placeholder="Interview / Collaboration Inquiry"
+                    placeholder="Undangan Wawancara / Kolaborasi Proyek"
                     className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none"
                   />
                 </div>
@@ -236,7 +238,7 @@ export default function ContactSection() {
                     htmlFor="contact-message"
                     className="text-xs font-medium text-zinc-300 block"
                   >
-                    Message *
+                    Pesan *
                   </label>
                   <textarea
                     id="contact-message"
@@ -244,7 +246,7 @@ export default function ContactSection() {
                     rows={4}
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Write your message..."
+                    placeholder="Tulis pesan Anda di sini..."
                     className="w-full rounded-xl border border-white/10 bg-[#0B0C10] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-[#D89A5B] focus:outline-none leading-relaxed"
                   />
                 </div>
@@ -254,7 +256,7 @@ export default function ContactSection() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D89A5B] px-5 py-2.5 text-sm font-semibold text-[#0B0C10] hover:bg-[#E5AA6D] transition-colors w-full sm:w-auto cursor-pointer"
                   >
-                    <span>Send Message</span>
+                    <span>Kirim Pesan</span>
                     <Send className="h-4 w-4" />
                   </button>
 
@@ -263,7 +265,7 @@ export default function ContactSection() {
                       href={mailtoHref}
                       className="text-xs font-mono text-[#7CE0D3] underline hover:text-white"
                     >
-                      Click here if email app did not open
+                      Klik di sini jika aplikasi email tidak terbuka otomatis
                     </a>
                   )}
                 </div>

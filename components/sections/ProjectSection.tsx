@@ -26,7 +26,7 @@ function ProjectCard({
   return (
     <article className="group surface-card flex flex-col justify-between overflow-hidden">
       <div>
-        {/* Real Landing Page Screenshot or Clean Architecture Preview */}
+        {/* Pratinjau Landing Page Asli atau Arsitektur Sistem */}
         <ProjectThumbnail
           theme={project.thumbnailTheme}
           title={project.title}
@@ -36,7 +36,7 @@ function ProjectCard({
           compact
         />
 
-        {/* Card Body */}
+        {/* Isi Kartu */}
         <div className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-mono text-zinc-400">
@@ -62,7 +62,7 @@ function ProjectCard({
             </p>
           </div>
 
-          {/* Tech Stack Tags */}
+          {/* Label Teknologi */}
           <div className="flex flex-wrap gap-1.5 pt-1">
             {allTech.slice(0, 5).map((tech) => (
               <span
@@ -81,7 +81,7 @@ function ProjectCard({
         </div>
       </div>
 
-      {/* Footer Actions */}
+      {/* Tombol Aksi */}
       <div className="px-6 pb-5 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -89,7 +89,7 @@ function ProjectCard({
           className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200 hover:text-[#D89A5B] transition-colors cursor-pointer"
         >
           <FileText className="h-3.5 w-3.5 text-[#D89A5B]" />
-          <span>View Case Study</span>
+          <span>Lihat Detail</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -99,7 +99,7 @@ function ProjectCard({
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#D89A5B]/60 hover:text-white transition-colors"
-              aria-label={`GitHub repository for ${project.title}`}
+              aria-label={`Repositori GitHub untuk ${project.title}`}
             >
               <GithubIcon className="h-3.5 w-3.5" />
               <span>GitHub</span>
@@ -111,14 +111,14 @@ function ProjectCard({
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#D89A5B]/15 border border-[#D89A5B]/40 px-3 py-1.5 text-xs font-medium text-[#D89A5B] hover:bg-[#D89A5B] hover:text-[#0B0C10] transition-colors"
-              aria-label={`Open live website for ${project.title}`}
+              aria-label={`Buka website live untuk ${project.title}`}
             >
               <span>
                 {project.liveDemoUrl.includes("kawanapex.site")
                   ? "kawanapex.site"
                   : project.liveDemoUrl.includes("undangan-sabian-aqiqah")
-                  ? "Live Invitation"
-                  : "Live Demo"}
+                  ? "Undangan Live"
+                  : "Demo Live"}
               </span>
               {project.liveDemoUrl.includes("kawanapex.site") ||
               project.liveDemoUrl.includes("undangan-sabian-aqiqah") ? (
@@ -147,13 +147,13 @@ export default function ProjectSection() {
           <RevealOnScroll direction="up">
             <div className="space-y-2 max-w-2xl">
               <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-                04 · Featured Projects
+                04 · Proyek Unggulan
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Selected Work &amp; Business Systems
+                Karya Pilihan &amp; Sistem Bisnis
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Four featured projects spanning enterprise hiring (live at{" "}
+                Empat proyek unggulan yang mencakup sistem rekrutmen perusahaan (aktif di{" "}
                 <a
                   href="https://kawanapex.site"
                   target="_blank"
@@ -162,13 +162,13 @@ export default function ProjectSection() {
                 >
                   kawanapex.site
                 </a>
-                ), digital onboarding, CV filtering, and interactive web applications.
+                ), onboarding digital, penyaringan CV, dan aplikasi web interaktif.
               </p>
             </div>
           </RevealOnScroll>
         </div>
 
-        {/* Clean 2-Column Symmetrical Grid */}
+        {/* Grid 2 Kolom Simetris */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {PROJECTS.map((project, idx) => (
             <ProjectCard
@@ -181,7 +181,7 @@ export default function ProjectSection() {
         </div>
       </div>
 
-      {/* Case Study Modal */}
+      {/* Modal Detail Proyek */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

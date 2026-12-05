@@ -50,7 +50,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           className="fixed inset-0 bg-[#0B0C10]/85 backdrop-blur-md"
         />
 
-        {/* Modal Container */}
+        {/* Konten Modal */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -58,12 +58,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           transition={{ duration: 0.2 }}
           className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/10 bg-[#121318] p-6 sm:p-8 text-[#F4F4F5] shadow-2xl"
         >
-          {/* Close Button */}
+          {/* Tombol Tutup */}
           <button
             type="button"
             onClick={onClose}
             className="absolute top-5 right-5 z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0B0C10] text-zinc-400 hover:text-white hover:border-white/25 transition-colors cursor-pointer"
-            aria-label="Close modal"
+            aria-label="Tutup modal"
           >
             <X className="h-4 w-4" />
           </button>
@@ -94,7 +94,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <p className="text-sm sm:text-base text-[#D89A5B]">{project.subtitle}</p>
           </div>
 
-          {/* Preview Screenshot / Architecture Visual */}
+          {/* Pratinjau Landing Page / Arsitektur */}
           <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
             <ProjectThumbnail
               theme={project.thumbnailTheme}
@@ -105,16 +105,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             />
           </div>
 
-          {/* Description */}
+          {/* Deskripsi Lengkap */}
           <p className="mt-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
             {project.fullDescription}
           </p>
 
-          {/* Problem & Solution */}
+          {/* Masalah & Solusi */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-xl border border-white/[0.08] bg-[#0B0C10] p-4 space-y-1.5">
               <span className="font-mono text-xs uppercase tracking-wider text-[#D89A5B] font-semibold">
-                Problem Statement
+                Latar Belakang Masalah
               </span>
               <p className="text-sm text-zinc-400 leading-relaxed">
                 {project.problemStatement}
@@ -122,7 +122,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
             <div className="rounded-xl border border-white/[0.08] bg-[#0B0C10] p-4 space-y-1.5">
               <span className="font-mono text-xs uppercase tracking-wider text-[#7CE0D3] font-semibold">
-                Solution Overview
+                Ringkasan Solusi
               </span>
               <p className="text-sm text-zinc-400 leading-relaxed">
                 {project.solutionOverview}
@@ -130,10 +130,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Key Features */}
+          {/* Fitur Utama */}
           <div className="mt-6">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-3 flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#D89A5B]" /> Key Features
+              <CheckCircle2 className="h-4 w-4 text-[#D89A5B]" /> Fitur Utama
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {project.keyFeatures.map((feat, idx) => (
@@ -148,11 +148,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Technology Stack */}
+          {/* Teknologi */}
           <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#0B0C10] p-5">
             <div className="flex items-center gap-2 mb-4 text-sm font-semibold text-[#D89A5B]">
               <Layers className="h-4 w-4" />
-              <span>Technology Stack</span>
+              <span>Teknologi yang Digunakan</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
               <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
@@ -189,7 +189,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
                 <div className="flex items-center gap-1.5 text-white mb-2 font-medium">
-                  <Database className="h-3.5 w-3.5 text-[#7CE0D3]" /> Database
+                  <Database className="h-3.5 w-3.5 text-[#7CE0D3]" /> Basis Data
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {project.techStack.database.map((item) => (
@@ -205,7 +205,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <div className="rounded-lg bg-[#121318] p-3 border border-white/[0.06]">
                 <div className="flex items-center gap-1.5 text-white mb-2 font-medium">
-                  <Wrench className="h-3.5 w-3.5 text-zinc-400" /> Tooling
+                  <Wrench className="h-3.5 w-3.5 text-zinc-400" /> Perangkat
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {project.techStack.tooling.map((item) => (
@@ -221,7 +221,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Modal Footer */}
+          {/* Footer Modal */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
             <div className="flex flex-wrap items-center gap-3">
               {project.liveDemoUrl && (
@@ -233,8 +233,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   <span>
                     {project.liveDemoUrl.includes("kawanapex.site")
-                      ? "Visit kawanapex.site"
-                      : "Open Live Website"}
+                      ? "Kunjungi kawanapex.site"
+                      : "Buka Website Live"}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -247,12 +247,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white hover:border-[#D89A5B]/60 transition-colors"
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
-                  <span>GitHub Repository</span>
+                  <span>Repositori GitHub</span>
                 </a>
               )}
               {!project.liveDemoUrl && !project.githubUrl && (
                 <span className="font-mono text-xs text-zinc-500">
-                  Private internal repository (walkthrough available during interview)
+                  Repositori internal privat (demo tersedia saat wawancara)
                 </span>
               )}
             </div>
@@ -262,7 +262,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               onClick={onClose}
               className="rounded-xl border border-white/15 px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
             >
-              Close
+              Tutup
             </button>
           </div>
         </motion.div>

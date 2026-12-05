@@ -19,7 +19,7 @@ export default function ProjectThumbnail({
   liveUrl?: string | null;
   compact?: boolean;
 }) {
-  // Real Website Landing Page Preview (e.g., kawanapex.site)
+  // Pratinjau Landing Page Asli (kawanapex.site, undangan-sabian-aqiqah.vercel.app)
   if (previewImage) {
     return (
       <div
@@ -29,7 +29,7 @@ export default function ProjectThumbnail({
       >
         <Image
           src={previewImage}
-          alt={`${title} landing page preview`}
+          alt={`Pratinjau landing page ${title}`}
           fill
           sizes="(max-width: 768px) 100vw, 560px"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
@@ -45,7 +45,7 @@ export default function ProjectThumbnail({
     );
   }
 
-  // Clean Minimal Conceptual Previews for Internal/Private Projects
+  // Pratinjau Arsitektur Konseptual untuk Proyek Internal / Privat
   return (
     <div
       className={`relative w-full overflow-hidden border-b border-white/[0.08] bg-[#0E0F14] p-5 flex flex-col justify-between select-none ${
@@ -66,7 +66,7 @@ export default function ProjectThumbnail({
             backgroundColor: `${accentColor}15`,
           }}
         >
-          System Architecture
+          Arsitektur Sistem
         </span>
       </div>
 
@@ -74,9 +74,9 @@ export default function ProjectThumbnail({
         {theme === "onboarding" && (
           <div className="w-full max-w-sm space-y-2 text-xs">
             {[
-              { label: "01. Identity & Tax Verification", done: true },
-              { label: "02. Digital Compliance Checklist", done: true },
-              { label: "03. Day-1 Readiness Sign-off", done: false },
+              { label: "01. Verifikasi Identitas & Pajak", done: true },
+              { label: "02. Checklist Kepatuhan Digital", done: true },
+              { label: "03. Persetujuan Kesiapan Kerja", done: false },
             ].map((step, i) => (
               <div
                 key={i}
@@ -91,7 +91,7 @@ export default function ProjectThumbnail({
                     border: `1px solid ${accentColor}66`,
                   }}
                 >
-                  {step.done ? "Done" : "Pending"}
+                  {step.done ? "Selesai" : "Menunggu"}
                 </span>
               </div>
             ))}
@@ -109,7 +109,7 @@ export default function ProjectThumbnail({
             <div className="col-span-8 rounded-lg border border-white/[0.08] bg-[#14161D] p-2.5 space-y-2.5">
               <div className="flex justify-between items-center text-[10px] font-mono">
                 <span className="text-[#E8B059] font-semibold">SatuPintu Hub</span>
-                <span className="text-[#7CE0D3]">Monitoring</span>
+                <span className="text-[#7CE0D3]">Pemantauan</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div className="h-9 rounded bg-[#0B0C10] border border-white/[0.06] p-1.5">
@@ -130,7 +130,7 @@ export default function ProjectThumbnail({
           <div className="w-full max-w-sm flex items-center gap-3 text-[11px]">
             <div className="w-1/3 rounded-lg border border-[#A78BFA]/35 bg-[#14161D] p-2.5 space-y-1.5">
               <div className="font-mono text-[9px] text-[#A78BFA] font-semibold">
-                RESUME.PDF
+                CV_PELAMAR.PDF
               </div>
               <div className="h-1.5 w-full rounded bg-white/20" />
               <div className="h-1.5 w-4/5 rounded bg-white/15" />
@@ -139,8 +139,8 @@ export default function ProjectThumbnail({
             <div className="text-[#A78BFA] font-mono">→</div>
             <div className="flex-1 rounded-lg border border-white/[0.08] bg-[#14161D] p-2.5 space-y-2">
               <div className="flex justify-between font-mono text-[10px]">
-                <span className="text-zinc-200">Qualification Match</span>
-                <span className="text-[#A78BFA]">Shortlisted</span>
+                <span className="text-zinc-200">Kecocokan Kualifikasi</span>
+                <span className="text-[#A78BFA]">Terseleksi</span>
               </div>
               <div className="h-2 w-full rounded-full bg-[#0B0C10] overflow-hidden">
                 <div className="h-full w-4/5 rounded-full bg-[#A78BFA]" />
@@ -152,13 +152,13 @@ export default function ProjectThumbnail({
         {theme === "aqiqah-sabian" && (
           <div className="w-56 rounded-xl border border-[#6EE7B7]/35 bg-[#14161D] p-4 text-center space-y-2">
             <div className="font-mono text-[10px] tracking-widest text-[#6EE7B7] uppercase">
-              Digital Invitation
+              Undangan Digital
             </div>
             <div className="text-lg font-semibold text-white">Aqiqah Sabian</div>
             <div className="flex justify-center gap-2 pt-1 font-mono text-[10px] text-zinc-400">
-              <span className="rounded border border-white/10 px-2 py-0.5">Schedule</span>
-              <span className="rounded border border-white/10 px-2 py-0.5">Maps</span>
-              <span className="rounded border border-white/10 px-2 py-0.5">RSVP</span>
+              <span className="rounded border border-white/10 px-2 py-0.5">Jadwal</span>
+              <span className="rounded border border-white/10 px-2 py-0.5">Peta</span>
+              <span className="rounded border border-white/10 px-2 py-0.5">Doa</span>
             </div>
           </div>
         )}
@@ -167,7 +167,7 @@ export default function ProjectThumbnail({
           <div className="w-full max-w-sm rounded-xl border border-white/[0.08] bg-[#14161D] p-4 flex items-center justify-between">
             <div className="space-y-1">
               <div className="font-mono text-[10px] text-[#F59E0B]">
-                PERSONAL PORTFOLIO
+                PORTOFOLIO PRIBADI
               </div>
               <div className="text-base font-semibold text-white">
                 Syahrul Ramadhana
@@ -182,7 +182,7 @@ export default function ProjectThumbnail({
 
         {theme === "hiring" && (
           <div className="text-xs font-mono text-zinc-400">
-            Open Hiring &amp; Recruitment Pipeline
+            Alur Rekrutmen &amp; Open Hiring
           </div>
         )}
       </div>

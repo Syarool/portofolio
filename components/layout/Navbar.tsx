@@ -4,12 +4,12 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Creative", href: "#creative-works" },
-  { name: "Contact", href: "#contact" },
+  { name: "Tentang", href: "#about" },
+  { name: "Keahlian", href: "#skills" },
+  { name: "Pengalaman", href: "#experience" },
+  { name: "Proyek", href: "#projects" },
+  { name: "Karya Kreatif", href: "#creative-works" },
+  { name: "Kontak", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -51,7 +51,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 sm:px-8">
-          {/* Clean Brand Name */}
+          {/* Brand */}
           <a
             href="#home"
             className="text-base sm:text-lg font-semibold tracking-tight text-white hover:text-[#D89A5B] transition-colors"
@@ -59,9 +59,9 @@ export default function Navbar() {
             Syahrul<span className="text-[#D89A5B]">.</span>
           </a>
 
-          {/* Centered Minimal Navigation */}
+          {/* Navigasi Utama */}
           <nav
-            aria-label="Primary navigation"
+            aria-label="Navigasi utama"
             className="hidden md:flex items-center gap-1"
           >
             {NAV_LINKS.map((link) => {
@@ -82,7 +82,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Quick Actions */}
+          {/* Tautan Cepat */}
           <div className="hidden md:flex items-center gap-3">
             <a
               href="https://kawanapex.site"
@@ -95,24 +95,24 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Menu Trigger */}
+          {/* Tombol Menu Mobile */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="flex md:hidden h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#121318] text-white cursor-pointer"
-            aria-label="Toggle navigation menu"
+            aria-label="Buka menu navigasi"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Drawer Mobile */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-30 flex flex-col justify-between bg-[#0B0C10]/98 px-6 pt-24 pb-10 backdrop-blur-xl md:hidden">
           <div className="space-y-4">
             <span className="font-mono text-xs uppercase tracking-widest text-[#D89A5B]">
-              Navigation
+              Navigasi
             </span>
             <div className="flex flex-col space-y-2">
               {NAV_LINKS.map((link) => (
@@ -136,7 +136,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-medium text-white"
             >
-              <span>Visit kawanapex.site</span>
+              <span>Buka kawanapex.site</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
@@ -144,7 +144,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 rounded-xl bg-[#D89A5B] px-4 py-3 text-sm font-semibold text-[#0B0C10]"
             >
-              <span>Contact Me</span>
+              <span>Hubungi Saya</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
